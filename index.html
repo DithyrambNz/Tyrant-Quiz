@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0D10">
+  <title>The Tyrant’s Mirror — Plato’s Tyrannical Soul Diagnostic</title>
+  <meta name="description" content="A Classical Noir diagnostic based on Plato’s Republic (Books VIII & IX). Look in the mirror or unmask anyone on the Platonic Tyranny Scale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noir-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand-wordmark" aria-label="Return to The Tyrant’s Mirror home screen">
+        <svg class="brand-icon" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+          <ellipse cx="14" cy="15.5" rx="9.5" ry="12.5" stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="14" cy="15.5" rx="6.5" ry="9.5" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65"/>
+          <path d="M10 29.5H18M14 28V34" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span id="brand-name" class="brand-name">The Tyrant’s Mirror</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" id="history-jump-btn" class="utility-btn" hidden aria-label="View saved unmaskings">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.5V10L13.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.5 10A6.5 6.5 0 1 0 5.4 5.4L3.5 7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.5 3.8V7.2H6.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Dossiers</span>
+          <span id="history-count-badge" class="count-badge">0</span>
+        </button>
+
+        <button type="button" id="sound-toggle-btn" class="utility-btn" aria-pressed="true" aria-label="Toggle sound effects">
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.5 8.1 15 9 15 10C15 11 14.5 11.9 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.8 5.2C17.2 6.6 17.9 8.2 17.9 10C17.9 11.8 17.2 13.4 15.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.6 7.8L17.4 12.2M17.4 7.8L13.6 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label" class="utility-label">Audio On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="cartridge-bar" class="cartridge-bar" aria-label="Quiz cartridges" hidden>
+    <div class="cartridge-bar-inner">
+      <div class="cartridge-bar-row">
+        <span class="cartridge-bar-label">Quiz Cartridge</span>
+        <div id="cartridge-pills" class="cartridge-pills" role="list"></div>
+        <button type="button" id="copy-cartridge-link-btn" class="cartridge-share-btn" aria-label="Copy direct link to current quiz cartridge">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M7.5 10.5L10.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M6.4 13.4L4.6 15.2A2.6 2.6 0 0 1 .9 11.5L3.4 9A2.6 2.6 0 0 1 7.1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M11.6 4.6L13.4 2.8A2.6 2.6 0 0 1 17.1 6.5L14.6 9A2.6 2.6 0 0 1 10.9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span id="copy-cartridge-link-label">Copy Quiz Link</span>
+        </button>
+      </div>
+      <p id="cartridge-desc" class="cartridge-desc"></p>
+    </div>
+  </nav>
+
+  <main id="app-main" class="app-shell">
+    <div id="cartridge-error-banner" class="cartridge-error-banner" role="alert" hidden></div>
+    <!-- ==================== VIEW 1: LANDING SCREEN ==================== -->
+    <section id="view-landing" class="view view-landing" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="mirror-emblem" aria-hidden="true">
+          <svg class="ornate-mirror-svg" viewBox="0 0 220 260" fill="none">
+            <defs>
+              <linearGradient id="mirrorGoldGrad" x1="20" y1="10" x2="200" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E4C478"/>
+                <stop offset="45%" stop-color="#C8A253"/>
+                <stop offset="100%" stop-color="#876A2B"/>
+              </linearGradient>
+              <radialGradient id="mirrorGlassGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#252530"/>
+                <stop offset="55%" stop-color="#131319"/>
+                <stop offset="100%" stop-color="#09090C"/>
+              </radialGradient>
+              <clipPath id="mirrorGlassClip">
+                <path d="M110 34C71 34 42 69 42 122C42 175 71 212 110 212C149 212 178 175 178 122C178 69 149 34 110 34Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Outer ornate classical frame -->
+            <path d="M110 16C60 16 26 58 26 122C26 186 60 228 110 228C160 228 194 186 194 122C194 58 160 16 110 16Z" stroke="url(#mirrorGoldGrad)" stroke-width="2.2"/>
+            <path d="M110 25C65 25 34 63 34 122C34 181 65 219 110 219C155 219 186 181 186 122C186 63 155 25 110 25Z" stroke="url(#mirrorGoldGrad)" stroke-width="1" stroke-opacity="0.72"/>
+
+            <!-- Crown crest & corner filigree -->
+            <path d="M92 16C98 7 104 4 110 4C116 4 122 7 128 16" stroke="url(#mirrorGoldGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="110" cy="11" r="2.6" fill="#C8A253"/>
+            <path d="M72 224L64 236M148 224L156 236M88 242H132M110 228V242" stroke="url(#mirrorGoldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M26 122H16M194 122H204" stroke="url(#mirrorGoldGrad)" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="15" cy="122" r="2" fill="#C8A253" fill-opacity="0.75"/>
+            <circle cx="205" cy="122" r="2" fill="#C8A253" fill-opacity="0.75"/>
+
+            <!-- Obsidian mirror glass + diagonal chiaroscuro reflection -->
+            <path d="M110 34C71 34 42 69 42 122C42 175 71 212 110 212C149 212 178 175 178 122C178 69 149 34 110 34Z" fill="url(#mirrorGlassGrad)" stroke="#C8A253" stroke-width="1" stroke-opacity="0.55"/>
+            <g clip-path="url(#mirrorGlassClip)">
+              <polygon class="mirror-glint" points="20,165 145,20 170,20 45,165" fill="#F2ECE1" fill-opacity="0.06"/>
+              <polygon points="55,205 168,72 177,72 64,205" fill="#C8A253" fill-opacity="0.05"/>
+              <!-- Subtle fracture / cross-hair line -->
+              <line x1="110" y1="54" x2="110" y2="192" stroke="#C8A253" stroke-width="0.6" stroke-opacity="0.22" stroke-dasharray="3 4"/>
+              <circle cx="110" cy="122" r="34" stroke="#B81D24" stroke-width="0.8" stroke-opacity="0.3"/>
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">The Tyrant’s Mirror</h1>
+        <p id="hero-subtitle" class="hero-subtitle">Plato’s Tyrannical Soul Diagnostic &middot; <em>The Republic</em>, Books VIII &amp; IX</p>
+        <p id="hero-lead" class="hero-lead">
+          Plato argued that tyranny is not born on a throne—it begins in the private soul the moment unchecked appetite overthrows reason. Step before the glass, or hold it up to someone else.
+        </p>
+      </div>
+
+      <div id="mode-grid" class="mode-grid" role="region" aria-label="Diagnostic modes">
+        <!-- Mode 1: Self-Reflection -->
+        <article id="mode-card-self" class="mode-card mode-card-self">
+          <div class="mode-card-header">
+            <h2 id="mode-self-title" class="mode-title">Look in the Mirror</h2>
+            <span id="mode-self-badge" class="mode-badge mode-badge-gold">Self-Reflection Mode</span>
+            <p id="mode-self-desc" class="mode-desc">
+              Answer 10 candid questions about your inner desires, habits, and private self-rule to uncover your Platonic soul profile.
+            </p>
+          </div>
+          <ul id="mode-self-meta" class="mode-meta">
+            <li>10 honest prompts</li>
+            <li>All 5 Platonic pillars</li>
+            <li>Private &amp; browser-only</li>
+          </ul>
+          <button type="button" id="start-self-btn" class="btn btn-gold btn-full">
+            <span id="start-self-label">Enter the Mirror</span>
+            <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 9H14.5M10 4.5L14.5 9L10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Mode 2: Unmask Someone Else -->
+        <article id="mode-card-other" class="mode-card mode-card-other">
+          <div class="mode-card-header">
+            <h2 id="mode-other-title" class="mode-title">Unmask Someone Else</h2>
+            <span id="mode-other-badge" class="mode-badge mode-badge-crimson">The Tyranny Meter</span>
+            <p id="mode-other-desc" class="mode-desc">
+              Enter any name—a celebrity, historical figure, boss, politician, or friend—and score their public mask against their private pattern.
+            </p>
+          </div>
+
+          <form id="other-mode-form" class="subject-form" novalidate>
+            <label id="subject-field-label" for="subject-name-input" class="field-label">Subject’s Name</label>
+            <input
+              type="text"
+              id="subject-name-input"
+              class="text-input"
+              maxlength="42"
+              autocomplete="off"
+              placeholder="e.g. Caesar, My Boss, a Celebrity..."
+              aria-describedby="subject-error"
+            >
+            <p id="subject-error" class="field-error" role="alert" hidden></p>
+
+            <div id="preset-chips-container" class="preset-chips" aria-label="Quick subject ideas">
+              <span class="preset-label">Try:</span>
+              <button type="button" class="chip-btn" data-subject="My Boss">My Boss</button>
+              <button type="button" class="chip-btn" data-subject="A Politician">A Politician</button>
+              <button type="button" class="chip-btn" data-subject="Julius Caesar">Julius Caesar</button>
+            </div>
+
+            <button type="submit" id="start-other-btn" class="btn btn-crimson btn-full">
+              <span id="start-other-label">Begin the Unmasking</span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.5 9H14.5M10 4.5L14.5 9L10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </article>
+      </div>
+
+      <!-- Saved Local History on Landing -->
+      <section id="landing-history-section" class="history-panel" hidden aria-labelledby="landing-history-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="landing-history-heading" class="panel-title">Recent Unmaskings</h2>
+            <p class="panel-subtitle">Stored locally in your browser so you can compare past subjects.</p>
+          </div>
+          <button type="button" class="btn-link-danger clear-history-btn">Clear All</button>
+        </div>
+        <div id="landing-history-list" class="history-list"></div>
+      </section>
+
+      <footer class="editorial-footer">
+        <div class="footer-cta-row">
+          <a id="youtube-link" class="footer-link youtube-cta" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="4.5" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M8.5 7.5L13 10L8.5 12.5V7.5Z" fill="currentColor"/>
+            </svg>
+            <span>Watch the Video Essays on YouTube</span>
+          </a>
+          <a id="substack-link" class="footer-link substack-cta" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 4H16M4 7.5H16M4 11H16V16.5L10 13.5L4 16.5V11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span>Read the Essays on Substack</span>
+          </a>
+        </div>
+        <p id="footer-note" class="footer-note">
+          Inspired by Plato’s <em>Republic</em> (573d–589a). Everything runs locally on your device—no accounts, no tracking, no data sent anywhere.
+        </p>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ SCREEN ==================== -->
+    <section id="view-quiz" class="view view-quiz" hidden aria-labelledby="quiz-question-text">
+      <!-- Sticky Live Animated Tyranny Meter -->
+      <div id="tyranny-meter-hud" class="meter-hud" data-zone="neutral">
+        <div class="meter-hud-top">
+          <div class="meter-subject-wrap">
+            <span id="quiz-mode-pill" class="mode-badge mode-badge-gold">Self-Reflection</span>
+            <p id="quiz-subject-label" class="meter-subject">Subject: You</p>
+          </div>
+
+          <div class="meter-gauge-wrap">
+            <svg class="tyranny-gauge-svg" viewBox="0 0 240 132" aria-hidden="true">
+              <!-- Track arc: semicircle center (120,114), radius 90 -->
+              <path
+                class="gauge-track"
+                d="M 30 114 A 90 90 0 0 1 210 114"
+                fill="none"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+              <!-- Subtle zone tick marks at 20, 40, 60, 80% -->
+              <g class="gauge-ticks">
+                <line x1="47.2" y1="61.1" x2="54.5" y2="66.4" />
+                <line x1="92.2" y1="28.4" x2="95.0" y2="37.0" />
+                <line x1="147.8" y1="28.4" x2="145.0" y2="37.0" />
+                <line x1="192.8" y1="61.1" x2="185.5" y2="66.4" />
+              </g>
+              <!-- Animated progress arc -->
+              <path
+                id="gauge-fill-arc"
+                class="gauge-fill"
+                d="M 30 114 A 90 90 0 0 1 210 114"
+                fill="none"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+              <!-- Pivoting needle -->
+              <g id="gauge-needle-group" transform="rotate(-90 120 114)">
+                <line x1="120" y1="114" x2="120" y2="34" stroke="#F2ECE1" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="120" cy="114" r="5.5" fill="#C8A253" stroke="#0D0D10" stroke-width="1.5"/>
+              </g>
+            </svg>
+            <div class="gauge-readout">
+              <span id="meter-percent" class="meter-percent">0%</span>
+              <span id="meter-state-label" class="meter-state">Unmeasured</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-pips" id="progress-pips" aria-label="Question progress"></div>
+      </div>
+
+      <!-- Active Question Card -->
+      <article id="question-card" class="question-card">
+        <div class="question-meta">
+          <span id="question-counter" class="question-counter">Question 1 of 10</span>
+          <div class="question-badges">
+            <span id="question-weight-pill" class="weight-pill" hidden></span>
+            <span id="question-pillar" class="pillar-pill">Tragikē Skeuē (577a)</span>
+          </div>
+        </div>
+
+        <h2 id="quiz-question-text" class="question-text"></h2>
+
+        <div class="plato-insight-wrap">
+          <button
+            type="button"
+            id="plato-toggle-btn"
+            class="insight-toggle-btn"
+            aria-expanded="false"
+            aria-controls="plato-insight-panel"
+          >
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M9 8V12.5M9 5.6V5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span id="plato-toggle-label">Why Plato Asked This</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div id="plato-insight-panel" class="insight-panel" hidden>
+            <p id="plato-insight-text" class="insight-text"></p>
+          </div>
+        </div>
+
+        <!-- 1–5 Tactile Rating Scale -->
+        <div id="answer-scale" class="scale-group" role="radiogroup" aria-label="Frequency rating from 1 Never to 5 Always">
+          <button type="button" class="scale-btn" role="radio" aria-checked="false" data-value="1">
+            <span class="scale-num">1</span>
+            <span class="scale-label">Never</span>
+          </button>
+          <button type="button" class="scale-btn" role="radio" aria-checked="false" data-value="2">
+            <span class="scale-num">2</span>
+            <span class="scale-label">Rarely</span>
+          </button>
+          <button type="button" class="scale-btn" role="radio" aria-checked="false" data-value="3">
+            <span class="scale-num">3</span>
+            <span class="scale-label">Sometimes</span>
+          </button>
+          <button type="button" class="scale-btn" role="radio" aria-checked="false" data-value="4">
+            <span class="scale-num">4</span>
+            <span class="scale-label">Often</span>
+          </button>
+          <button type="button" class="scale-btn" role="radio" aria-checked="false" data-value="5">
+            <span class="scale-num">5</span>
+            <span class="scale-label">Always</span>
+          </button>
+        </div>
+
+        <p id="keyboard-hint" class="keyboard-hint">Tip: Press keys 1–5 to score, or Enter to advance.</p>
+
+        <div class="quiz-nav">
+          <button type="button" id="quiz-prev-btn" class="btn btn-ghost">
+            <svg class="btn-arrow-left" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M14.5 9H3.5M8 4.5L3.5 9L8 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Previous</span>
+          </button>
+
+          <button type="button" id="quiz-next-btn" class="btn btn-gold" disabled>
+            <span id="quiz-next-label">Next Question</span>
+            <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 9H14.5M10 4.5L14.5 9L10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 3: 1.5s SUSPENSE REVEAL ==================== -->
+    <section id="view-reveal" class="view view-reveal" hidden aria-live="polite" aria-label="Revealing mirror verdict">
+      <div class="reveal-stage">
+        <div class="reveal-mirror-ring" aria-hidden="true">
+          <svg viewBox="0 0 160 160" fill="none">
+            <circle cx="80" cy="80" r="68" stroke="#C8A253" stroke-width="1.6" stroke-opacity="0.45"/>
+            <circle class="reveal-orbit" cx="80" cy="80" r="56" stroke="#B81D24" stroke-width="2.2" stroke-dasharray="90 260" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="42" stroke="#C8A253" stroke-width="1" stroke-opacity="0.3"/>
+          </svg>
+        </div>
+        <h2 id="reveal-heading" class="reveal-heading">Consulting the Glass</h2>
+        <p id="reveal-status-text" class="reveal-status">Stripping away the theatrical mask…</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS & DOSSIER SCREEN ==================== -->
+    <section id="view-results" class="view view-results" hidden aria-labelledby="result-archetype-title">
+      <!-- Primary Verdict Card with Slammed Stamp -->
+      <article id="result-card" class="result-card">
+        <div class="result-card-top">
+          <div class="result-identity">
+            <span id="result-mode-badge" class="mode-badge mode-badge-gold">Platonic Dossier</span>
+            <p id="result-subject-name" class="result-subject">Subject: You</p>
+            <div class="result-score-row">
+              <span id="result-score-value" class="result-score-num">0%</span>
+              <span id="result-score-caption" class="result-score-caption">Tyrannical Index</span>
+            </div>
+          </div>
+
+          <!-- Distressed Rubber Stamp -->
+          <div id="result-stamp" class="rubber-stamp" data-tier="gold" aria-label="Verdict stamp">
+            <div class="rubber-stamp-inner">
+              <span id="stamp-main-word" class="stamp-word">SELF-GOVERNED</span>
+              <span id="stamp-sub-code" class="stamp-code">REPUBLIC VIII–IX</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="result-archetype-title" class="archetype-title"></h2>
+        <p id="result-archetype-subtitle" class="archetype-subtitle"></p>
+
+        <div id="result-diagnosis-body" class="diagnosis-body"></div>
+
+        <blockquote id="result-quote-block" class="republic-quote">
+          <p id="result-quote-text"></p>
+          <footer id="result-quote-cite"></footer>
+        </blockquote>
+      </article>
+
+      <!-- 5 Platonic Pillars Breakdown -->
+      <section class="dossier-section" aria-labelledby="pillars-heading">
+        <h2 id="pillars-heading" class="section-heading">The Five Platonic Pillars</h2>
+        <p id="pillars-lead" class="section-lead">How the soul measures across the five fractures identified in <em>The Republic</em>.</p>
+        <div id="pillars-breakdown" class="pillars-list"></div>
+      </section>
+
+      <!-- Compare Against the Series -->
+      <section id="series-compare-section" class="dossier-section" aria-labelledby="series-compare-heading">
+        <h2 id="series-compare-heading" class="section-heading">Compare Against the Series</h2>
+        <p id="series-compare-lead" class="section-lead">Where this score lands alongside profiles examined in <em>The Tyrant’s Mirror</em> video essays. Tap any name to inspect its note.</p>
+
+        <div class="series-scale-wrap">
+          <div class="series-ruler" id="series-ruler" aria-label="Tyranny index comparison ruler from 0% to 100%">
+            <div class="ruler-track"></div>
+            <div class="ruler-ticks" aria-hidden="true">
+              <span style="left: 0%">0%</span>
+              <span style="left: 20%">20%</span>
+              <span style="left: 40%">40%</span>
+              <span style="left: 60%">60%</span>
+              <span style="left: 80%">80%</span>
+              <span style="left: 100%">100%</span>
+            </div>
+            <div id="ruler-markers" class="ruler-markers"></div>
+          </div>
+
+          <div id="series-legend" class="series-legend" role="list"></div>
+          <div id="series-spotlight" class="series-spotlight" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Shareable 1080x1080 Card -->
+      <section class="dossier-section" aria-labelledby="share-card-heading">
+        <h2 id="share-card-heading" class="section-heading">Share the Mirror Card</h2>
+        <p class="section-lead">A crisp 1080&times;1080 editorial dossier generated on your device—ready for Instagram Stories, X, or Substack notes.</p>
+
+        <div class="share-layout">
+          <div class="canvas-preview-frame">
+            <canvas id="share-canvas" width="1080" height="1080" aria-label="Shareable 1080 by 1080 Mirror Result Card preview"></canvas>
+          </div>
+
+          <div class="share-actions">
+            <button type="button" id="download-png-btn" class="btn btn-gold btn-full">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3.5 14.5H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download Mirror Card (PNG)</span>
+            </button>
+
+            <button type="button" id="copy-result-btn" class="btn btn-outline btn-full">
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3H4.5A1.5 1.5 0 0 0 3 4.5V10.5A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span id="copy-result-label">Copy Shareable Result</span>
+            </button>
+
+            <p id="share-feedback" class="share-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Local History Panel -->
+      <section id="results-history-section" class="dossier-section history-panel" hidden aria-labelledby="results-history-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="results-history-heading" class="section-heading">Saved Unmaskings</h2>
+            <p class="section-lead">Compare your saved dossiers. Stored only in this browser.</p>
+          </div>
+          <div class="history-controls">
+            <button type="button" id="history-sort-btn" class="btn-chip-toggle">Sort: Newest</button>
+            <button type="button" class="btn-link-danger clear-history-btn">Clear All</button>
+          </div>
+        </div>
+        <div id="results-history-list" class="history-list"></div>
+      </section>
+
+      <!-- Ecosystem CTAs (Bottom of Results Screen) -->
+      <section class="ecosystem-cta-panel" aria-labelledby="ecosystem-heading">
+        <h2 id="ecosystem-heading" class="section-heading">Go Deeper Into the Mirror</h2>
+        <p class="section-lead">
+          Explore the full psychological case studies behind these scores in our video essays and long-form philosophical notes.
+        </p>
+
+        <div class="ecosystem-buttons">
+          <a id="results-youtube-link" class="btn btn-crimson btn-full youtube-cta" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="4.5" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8.5 7.5L13 10L8.5 12.5V7.5Z" fill="currentColor"/>
+            </svg>
+            <span>Watch the Video Essays on YouTube</span>
+          </a>
+
+          <a id="results-substack-link" class="btn btn-outline btn-full substack-cta" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 4H16M4 7.5H16M4 11H16V16.5L10 13.5L4 16.5V11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Read the Essays on Substack</span>
+          </a>
+
+          <button type="button" id="retake-btn" class="btn btn-gold btn-full">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.5 9A5.5 5.5 0 1 0 5.1 5.1L3.5 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3.5 3.6V6.8H6.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="retake-btn-label">Retake / Unmask Someone Else</span>
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
