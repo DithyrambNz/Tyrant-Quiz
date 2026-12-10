@@ -1,0 +1,373 @@
+{
+  "id": "plato",
+  "meta": {
+    "pageTitle": "The Tyrant’s Mirror — Plato’s Tyrannical Soul Diagnostic",
+    "metaDescription": "A Classical Noir diagnostic based on Plato’s Republic (Books VIII & IX). Look in the mirror or unmask anyone on the Platonic Tyranny Scale.",
+    "brandName": "The Tyrant’s Mirror",
+    "heroTitle": "The Tyrant’s Mirror",
+    "heroSubtitle": "Plato’s Tyrannical Soul Diagnostic · The Republic, Books VIII & IX",
+    "heroLead": "Plato argued that tyranny is not born on a throne—it begins in the private soul the moment unchecked appetite overthrows reason. Step before the glass, or hold it up to someone else.",
+    "indexLabel": "Tyrannical Index",
+    "stampSubPrefix": "REPUBLIC",
+    "canvasEyebrow": "THE TYRANT’S MIRROR",
+    "canvasSubhead": "PLATO’S REPUBLIC · BOOKS VIII & IX DIAGNOSTIC",
+    "insightButtonLabel": "Why Plato Asked This",
+    "revealHeading": "Consulting the Glass",
+    "revealSteps": [
+      "Stripping away the theatrical mask…",
+      "Weighing appetite against reason…"
+    ],
+    "pillarsHeading": "The Five Platonic Pillars",
+    "pillarsLead": "How the soul measures across the five fractures identified in The Republic.",
+    "benchmarksHeading": "Compare Against the Series",
+    "benchmarksLead": "Where this score lands alongside profiles examined in The Tyrant’s Mirror video essays. Tap any name to inspect its note.",
+    "footerNote": "Inspired by Plato’s Republic (573d–589a). Everything runs locally on your device—no accounts, no tracking, no data sent anywhere.",
+    "shareBasisLine": "Based on Plato’s Republic, Books VIII & IX",
+    "shareCtaPrompt": "Test yourself or anyone else:"
+  },
+  "scale": [
+    { "value": 1, "label": "Never" },
+    { "value": 2, "label": "Rarely" },
+    { "value": 3, "label": "Sometimes" },
+    { "value": 4, "label": "Often" },
+    { "value": 5, "label": "Always" }
+  ],
+  "modes": {
+    "self": {
+      "enabled": true,
+      "title": "Look in the Mirror",
+      "badge": "Self-Reflection Mode",
+      "description": "Answer 10 candid questions about your inner desires, habits, and private self-rule to uncover your Platonic soul profile.",
+      "metaBullets": [
+        "10 honest prompts",
+        "All 5 Platonic pillars",
+        "Private & browser-only"
+      ],
+      "buttonLabel": "Enter the Mirror",
+      "quizPill": "Self-Reflection",
+      "quizSubjectLabel": "Subject: Your Own Soul",
+      "resultBadge": "Self-Reflection Dossier",
+      "defaultSubject": "You",
+      "canvasSubject": "SELF-REFLECTION",
+      "historySubjectLabel": "Self-Reflection (You)",
+      "shareSubjectLine": "My Platonic Soul Diagnostic: {score}%"
+    },
+    "other": {
+      "enabled": true,
+      "title": "Unmask Someone Else",
+      "badge": "The Tyranny Meter",
+      "description": "Enter any name—a celebrity, historical figure, boss, politician, or friend—and score their public mask against their private pattern.",
+      "inputLabel": "Subject’s Name",
+      "inputPlaceholder": "e.g. Caesar, My Boss, a Celebrity...",
+      "emptyError": "Enter a name or role to hold up to the mirror.",
+      "presets": ["My Boss", "A Politician", "Julius Caesar"],
+      "buttonLabel": "Begin the Unmasking",
+      "quizPill": "The Tyranny Meter",
+      "quizSubjectTemplate": "Subject: {name}",
+      "resultBadge": "Unmasking Dossier",
+      "shareSubjectLine": "The Tyrant’s Mirror — {name}: {score}%"
+    }
+  },
+  "pillars": [
+    {
+      "id": "skeue",
+      "name": "Tragikē Skeuē",
+      "cite": "577a",
+      "subtitle": "Public Mask vs. Private Cruelty"
+    },
+    {
+      "id": "eros",
+      "name": "Eros Tyrannos",
+      "cite": "573d",
+      "subtitle": "Unchecked Master Appetites"
+    },
+    {
+      "id": "circle",
+      "name": "The Inner Circle",
+      "cite": "575b",
+      "subtitle": "Flatterers & Enablers"
+    },
+    {
+      "id": "household",
+      "name": "Household Autocracy",
+      "cite": "578d",
+      "subtitle": "Control, Fear & Image"
+    },
+    {
+      "id": "governance",
+      "name": "Self-Governance",
+      "cite": "589a",
+      "subtitle": "Reason vs. Impulse"
+    }
+  ],
+  "questions": {
+    "self": [
+      {
+        "pillarId": "skeue",
+        "weight": 1,
+        "prompt": "When nobody important is watching—especially service workers, family, or people who cannot advance my status—my tone drops the warmth I show in public.",
+        "insight": "At Republic 577a, Plato strips away the tyrant’s 'tragic costume' (tragikē skeuē). True character is revealed when there is no audience left to impress."
+      },
+      {
+        "pillarId": "skeue",
+        "weight": 1,
+        "prompt": "I protect how good or generous I appear to strangers far more fiercely than I repair the quiet hurt I cause the people closest to me.",
+        "insight": "Plato warns that a divided soul spends its energy polishing an external stage mask while its private house grows cold and resentful (577a–b)."
+      },
+      {
+        "pillarId": "eros",
+        "weight": 1,
+        "prompt": "There is a craving, habit, or compulsion in my life that still wins even when I know it is eroding my health, peace, or relationships.",
+        "insight": "In Book IX (573d), Plato calls unchecked desire Eros Tyrannos—a master passion that turns from a servant into an armed ruler inside the mind."
+      },
+      {
+        "pillarId": "eros",
+        "weight": 1,
+        "prompt": "Once I get the hit of pleasure, validation, or relief I was chasing, I feel a sharp emptiness that immediately demands a bigger dose next time.",
+        "insight": "Plato observes at 579e that the tyrannical soul is paradoxically the poorest of all: its appetites multiply faster than any reality can satisfy."
+      },
+      {
+        "pillarId": "circle",
+        "weight": 1,
+        "prompt": "I quietly pull away from friends who tell me hard truths, and gravitate toward people who validate my version of every conflict.",
+        "insight": "At 575b–576a, Socrates notes that a tyrannical nature cannot endure equals or candid friends; it surrounds itself only with flatterers and co-conspirators."
+      },
+      {
+        "pillarId": "circle",
+        "weight": 1,
+        "prompt": "When someone close to me pushes back on my choices, my first instinct is to question their loyalty rather than examine my own behavior.",
+        "insight": "Because internal rule is fragile, Plato’s tyrant treats honest disagreement as betrayal—converting relationships into tests of allegiance (576a)."
+      },
+      {
+        "pillarId": "household",
+        "weight": 1,
+        "prompt": "People in my home or immediate orbit walk on eggshells around my mood, choosing silence or compliance just to keep the peace.",
+        "insight": "At 578d–579a, Plato compares the tyrant to a master trapped inside a locked house: ruling through fear makes everyone around him an unspoken prisoner."
+      },
+      {
+        "pillarId": "household",
+        "weight": 1,
+        "prompt": "I use guilt, sudden withdrawal, or subtle intimidation to steer outcomes in my private relationships when persuasion takes too long.",
+        "insight": "Plato explains that when reason loses authority, the soul borrows coercion at home—trading genuine affection for silent obedience (578e)."
+      },
+      {
+        "pillarId": "governance",
+        "weight": 1,
+        "prompt": "In the heat of anger, boredom, or temptation, my long-term principles vanish and whatever impulse feels loudest takes the wheel.",
+        "insight": "At 589a–b, Plato pictures the soul as a human mind, a lion, and a many-headed beast. Tyranny arrives when the human reason starves and feeds the beast."
+      },
+      {
+        "pillarId": "governance",
+        "weight": 1,
+        "prompt": "I break private promises I make to myself far more easily than I break public commitments where my reputation is on the line.",
+        "insight": "For Plato, genuine freedom is self-rule when no witness stands over you (590c–d). Keeping faith only for applause leaves reason deposed."
+      }
+    ],
+    "other": [
+      {
+        "pillarId": "skeue",
+        "weight": 1,
+        "prompt": "In public, {name} radiates charm, warmth, or moral authority—yet people who see {name} off-stage describe a starkly colder or crueler person.",
+        "insight": "At Republic 577a, Plato tells us to look behind the 'tragic stage gear' (tragikē skeuē). Charm on camera proves nothing if private conduct tells the opposite story."
+      },
+      {
+        "pillarId": "skeue",
+        "weight": 1,
+        "prompt": "{name} invests heavily in looking generous, principled, or self-sacrificing while leaving a quiet trail of used or silenced people behind.",
+        "insight": "Plato notes that the tyrannical personality treats reputation as armor—hiding private wreckage behind carefully staged public virtue (577a–b)."
+      },
+      {
+        "pillarId": "eros",
+        "weight": 1,
+        "prompt": "{name} appears driven by an insatiable hunger—for status, applause, substances, wealth, or control—that never seems satisfied for long.",
+        "insight": "In Book IX (573d), Plato names this Eros Tyrannos: a master craving that dethrones judgment and keeps the person racing endlessly after the next fix."
+      },
+      {
+        "pillarId": "eros",
+        "weight": 1,
+        "prompt": "Even when getting what they want puts {name}’s career, health, or legacy at obvious risk, {name} still refuses to stop.",
+        "insight": "Plato argues at 574d–575a that once a ruling appetite seizes the soul, caution disappears; the person sacrifices long-term ruin for immediate gratification."
+      },
+      {
+        "pillarId": "circle",
+        "weight": 1,
+        "prompt": "{name} keeps an inner circle of loyalists, yes-men, or enablers while cutting off anyone brave enough to say \"no.\"",
+        "insight": "At 575b–576a, Socrates warns that a tyrannical soul is incapable of true friendship—only masters, dependents, and paid flatterers survive nearby."
+      },
+      {
+        "pillarId": "circle",
+        "weight": 1,
+        "prompt": "Criticism—even fair, constructive feedback—makes {name} lash out, play the victim, or punish the messenger.",
+        "insight": "Plato observes that a ruler without inner self-mastery feels threatened by every mirror held up to them, mistaking truth-tellers for enemies (576a)."
+      },
+      {
+        "pillarId": "household",
+        "weight": 1,
+        "prompt": "Behind closed doors, {name}’s family, staff, or closest associates seem tense, guarded, or visibly afraid of triggering a mood shift.",
+        "insight": "At 578d–579a, Plato describes the tyrant’s household as a tiny autocracy where everyone smiles for outsiders while bracing for storms inside."
+      },
+      {
+        "pillarId": "household",
+        "weight": 1,
+        "prompt": "{name} obsessively polices loyalty, secrecy, or appearances in their private sphere so nothing unflattering leaks out.",
+        "insight": "Plato explains that living by domination breeds chronic suspicion (579b): the more control someone demands at home, the more fearful they become."
+      },
+      {
+        "pillarId": "governance",
+        "weight": 1,
+        "prompt": "When crossed, {name} reacts out of wounded pride or raw impulse rather than measured restraint and proportion.",
+        "insight": "At 589a–b, Plato shows that an ungoverned soul hands power to its inner beast—substituting explosive reaction for steady reason."
+      },
+      {
+        "pillarId": "governance",
+        "weight": 1,
+        "prompt": "{name} demands strict accountability and high standards from everyone else, while quietly exempting themselves from the very same rules.",
+        "insight": "For Plato, justice is inner order first (590c–d). Demanding discipline from subordinates while indulging personal license is the hallmark of inner tyranny."
+      }
+    ]
+  },
+  "tiers": [
+    {
+      "min": 0,
+      "max": 20,
+      "tier": "gold",
+      "color": "#C8A253",
+      "meterLabel": "Self-Governed",
+      "stampWord": "SELF-GOVERNED",
+      "title": "The Philosopher-Ruler",
+      "subtitle": "Self-Governed Soul",
+      "danger": false,
+      "selfDiagnosis": [
+        "Reason still holds the citadel. Appetites, pride, and ambition exist—as they do in every human being—but they serve under steady judgment rather than issuing commands from the shadows.",
+        "In Plato’s view, this is genuine freedom: your private conduct matches your public face, candid friends are welcome at your table, and no hidden compulsion owns the keys to your peace."
+      ],
+      "otherDiagnosis": [
+        "{name} shows strong alignment with Plato’s self-governed ideal. Public poise appears grounded in real private restraint rather than theatrical stagecraft.",
+        "Rather than ruling through fear or hiding behind sycophants, this profile points to someone who can absorb criticism, keep proportion under pressure, and hold appetite beneath reason."
+      ],
+      "quote": "“The best and justest man is the happiest, and he is the one who is most kingly and rules like a king over himself.”",
+      "cite": "Plato, The Republic, Book IX (580b–c)"
+    },
+    {
+      "min": 21,
+      "max": 40,
+      "tier": "bronze",
+      "color": "#B57C47",
+      "meterLabel": "Timocratic",
+      "stampWord": "TIMOCRAT",
+      "title": "The Timocrat",
+      "subtitle": "Honor & Status Driven",
+      "danger": false,
+      "selfDiagnosis": [
+        "You are not enslaved by raw impulse, yet prestige, scoreboard standing, and how you appear before rivals carry outsized weight. Reason shares the throne with pride.",
+        "Plato warns that the timocratic soul keeps strict outward discipline while nursing quiet resentment when recognition feels overdue. Guard against letting reputation outrank private integrity."
+      ],
+      "otherDiagnosis": [
+        "{name} fits Plato’s Timocrat: disciplined, competitive, and fiercely protective of status, legacy, and public respect.",
+        "While far from a full tyrant, pride can harden into rigidity behind closed doors—pushing people nearby to perform for appearances whenever honor feels challenged."
+      ],
+      "quote": "“Such a man is a lover of victory and a lover of honor, claiming to rule not by words but by deeds and prestige.”",
+      "cite": "Plato, The Republic, Book VIII (548c–549a)"
+    },
+    {
+      "min": 41,
+      "max": 60,
+      "tier": "amber",
+      "color": "#D48C2E",
+      "meterLabel": "Oligarchic",
+      "stampWord": "OLIGARCH",
+      "title": "The Oligarch",
+      "subtitle": "Appetite Controlled by Fear & Greed",
+      "danger": false,
+      "selfDiagnosis": [
+        "On the surface you keep things together—not because your desires are harmonized, but because fear of loss, scandal, or falling behind keeps a tight lid on them.",
+        "Plato saw the oligarchic soul as a house divided: a disciplined exterior masking a restless appetite that leaks out when nobody is keeping score. True peace requires healing the split, not policing it."
+      ],
+      "otherDiagnosis": [
+        "{name} maps onto Plato’s Oligarchic soul—calculating, image-conscious, and outwardly composed, yet driven largely by fear of losing control, wealth, or leverage.",
+        "Restraint here looks transactional rather than principled. When scrutiny fades or leverage shifts, those tightly held private appetites tend to surface fast."
+      ],
+      "quote": "“He holds down his bad desires by force—not persuading them that it is better not to act, but taming them by necessity and fear.”",
+      "cite": "Plato, The Republic, Book VIII (554c–d)"
+    },
+    {
+      "min": 61,
+      "max": 80,
+      "tier": "rust",
+      "color": "#C25232",
+      "meterLabel": "Impulse-Ruled",
+      "stampWord": "IMPULSE-RULED",
+      "title": "The Democratic Soul",
+      "subtitle": "Ruled by Every Passing Impulse",
+      "danger": true,
+      "selfDiagnosis": [
+        "Every mood, craving, and distraction gets an equal vote in your mind—and whichever urge shouts loudest today takes over the steering wheel until tomorrow’s urge arrives.",
+        "Plato treats this chaotic freedom as the direct antechamber to tyranny: without a hierarchy of values, one master craving eventually crowns itself king over all the rest."
+      ],
+      "otherDiagnosis": [
+        "{name} reflects Plato’s Democratic soul—pulled in shifting directions by impulse, validation, and immediate gratification, with erratic boundaries between public image and private conduct.",
+        "Because no steady principle governs the center, enablers fill the gap and household tensions spike whenever reality pushes back against the mood of the moment."
+      ],
+      "quote": "“He lives along day by day, gratifying the appetite that happens to turn up—now drinking to the flute, now fasting, now idle, now playing the philosopher.”",
+      "cite": "Plato, The Republic, Book VIII (561c–d)"
+    },
+    {
+      "min": 81,
+      "max": 100,
+      "tier": "crimson",
+      "color": "#B81D24",
+      "meterLabel": "Eros Tyrannos",
+      "stampWord": "TYRANT",
+      "title": "The Tyrannical Soul",
+      "subtitle": "Enslaved by Eros Tyrannos",
+      "danger": true,
+      "selfDiagnosis": [
+        "An unchecked master appetite has staged a quiet coup inside. What looks like power or autonomy from the outside feels on the inside like restless compulsion, suspicion, and exhaustion.",
+        "Remember Plato’s compassionate rigor: calling a soul tyrannical does not mean cartoon villainy—it means internal captivity. The throne can still be reclaimed, starting the moment the theatrical mask comes off."
+      ],
+      "otherDiagnosis": [
+        "{name} scores squarely inside Plato’s Tyrannical Soul—where Tragikē Skeuē (public stagecraft), inner-circle flatterers, household fear, and unchecked Eros Tyrannos reinforce one another.",
+        "In Book IX of The Republic, Plato shows that such a person is never truly free: enslaved to insatiable cravings and chronic paranoia, they turn every room around them into a mirror of their own captivity."
+      ],
+      "quote": "“He who is really a tyrant is really a slave to the greatest fawning and servitude, and is a flatterer of the vilest men.”",
+      "cite": "Plato, The Republic, Book IX (579d–e)"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "rdj",
+      "name": "Robert Downey Jr. [Reformed]",
+      "shortName": "R. Downey Jr.",
+      "score": 18,
+      "note": "Confronted the inner tyrant after rock bottom—reason reclaimed the throne from appetite."
+    },
+    {
+      "id": "berle",
+      "name": "Milton Berle",
+      "shortName": "Milton Berle",
+      "score": 58,
+      "note": "Relentless status hunger and backstage control masked behind classic Vaudeville charm."
+    },
+    {
+      "id": "crosby",
+      "name": "Bing Crosby",
+      "shortName": "Bing Crosby",
+      "score": 68,
+      "note": "Velvet public warmth paired with rigid, fear-driven household autocracy behind closed doors."
+    },
+    {
+      "id": "farley",
+      "name": "Chris Farley [Self-Tyranny]",
+      "shortName": "Chris Farley",
+      "score": 79,
+      "note": "Beloved comedic generosity undone by unchecked Eros Tyrannos turned inward against himself."
+    },
+    {
+      "id": "diddy",
+      "name": "Sean \"Diddy\" Combs",
+      "shortName": "Diddy Combs",
+      "score": 96,
+      "note": "Textbook Platonic tyrant: total inner-circle capture, paranoia, and unchecked master appetite."
+    }
+  ]
+}

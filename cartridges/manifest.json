@@ -1,0 +1,21 @@
+{
+  "defaultCartridge": "plato",
+  "cartridges": [
+    {
+      "id": "plato",
+      "title": "Plato’s Tyranny Checklist",
+      "shortTitle": "Plato’s Republic",
+      "badge": "Original",
+      "description": "The Classical Noir diagnostic from Plato’s Republic (Books VIII & IX) — examine your own soul or unmask someone else.",
+      "file": "./cartridges/plato.json"
+    },
+    {
+      "id": "climbing",
+      "title": "Is My Climbing Partner Being a Tyrant (Dick)?",
+      "shortTitle": "Climbing Partner",
+      "badge": "Meme Edition",
+      "description": "A Platonic diagnostic of crag etiquette, rope-gun monopolies, and belay-ledge despotism.",
+      "file": "./cartridges/climbing.json"
+    }
+  ]
+}

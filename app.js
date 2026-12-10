@@ -11,7 +11,7 @@ const CONFIG = {
   youtubeUrl: "https://youtube.com/@TheTyrantsMirror",
   substackUrl: "https://thetyrantsmirror.substack.com",
   shareUrl: "thetyrantsmirror.com",
-  manifestPath: "cartridges/manifest.json",
+  manifestPath: "./cartridges/manifest.json",
   storageKey: "tyrants_mirror_history_v1",
   soundPrefKey: "tyrants_mirror_sound_v1"
 };
@@ -646,9 +646,12 @@ function hideCartridgeError() {
 }
 
 async function fetchJson(path) {
-  const response = await fetch(path, { cache: "no-cache" });
+  const relPath = /^https?:\/\//i.test(path) || path.startsWith("./")
+    ? path
+    : `./${String(path).replace(/^\/+/, "")}`;
+  const response = await fetch(relPath, { cache: "no-cache" });
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status} loading ${path}`);
+    throw new Error(`HTTP ${response.status} loading ${relPath}`);
   }
   return response.json();
 }

@@ -1,0 +1,113 @@
+{
+  "id": "climbing",
+  "title": "Is My Climbing Partner Being a Tyrant (Dick)?",
+  "subtitle": "A Platonic diagnostic of crag etiquette, rope-gun monopolies, and belay-ledge despotism.",
+  "banner_label": "CRAG TYRANT?",
+  "max_score": 20,
+  "scale_labels": [
+    { "value": 0, "label": "Never" },
+    { "value": 1, "label": "Sometimes" },
+    { "value": 2, "label": "Always" }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "category": "Logistics & Appetite",
+      "text": "Do they show up to the crag with zero rope, zero quickdraws, and no stick clip—yet still complain about how heavy their pack is?",
+      "plato_note": "Parasitic appetite: consuming the resources of the polis without contributing to its defense."
+    },
+    {
+      "id": "q2",
+      "category": "Time Sovereignty",
+      "text": "Do they insist on starting at 10:30 AM when the sandstone is already baking in direct sun, ignoring everyone else's schedule?",
+      "plato_note": "Subordinating the common good to private comfort and late-morning slumber."
+    },
+    {
+      "id": "q3",
+      "category": "Civic Communication",
+      "text": "Do they completely ignore the WhatsApp group chat all week, never confirm if they are coming, and simply materialize at the trailhead expecting a catch?",
+      "plato_note": "Rejection of civic deliberation in favor of unilateral action."
+    },
+    {
+      "id": "q4",
+      "category": "The Lead Monopoly",
+      "text": "Do they either refuse to lead anything above 5.7—forcing you to hang every draw—or hog every warm-up and project pitch without offering you the sharp end?",
+      "plato_note": "Extreme timocracy or pure tyranny: either shirking all risk or hoarding all glory."
+    },
+    {
+      "id": "q5",
+      "category": "Belay Negligence",
+      "text": "Do they treat your crux sequence as the ideal moment to check their phone, chat with the adjacent party, or leave 12 feet of slack out above a ledge?",
+      "plato_note": "When the guardian falls asleep, the city is abandoned to gravity."
+    },
+    {
+      "id": "q6",
+      "category": "Unsolicited Rhetoric",
+      "text": "Do they immediately spray beta from the ground the exact second you pause to chalk up or read a sequence?",
+      "plato_note": "Sophistry at the belay: robbing the climber of independent discovery."
+    },
+    {
+      "id": "q7",
+      "category": "Grade Revisionism",
+      "text": "Do they call your hardest redpoint 'soft for the grade,' while describing their own hang-dogged, tension-assisted ascent as 'basically a flash'?",
+      "plato_note": "In the tyrannical soul, flattery and self-delusion replace truth."
+    },
+    {
+      "id": "q8",
+      "category": "Route Dictatorship",
+      "text": "Do they veto every climb you suggest, march straight to their own project, and then declare it's time to hike out the moment they finish their burns?",
+      "plato_note": "Treating fellow citizens as mere instruments for one's own ambition."
+    },
+    {
+      "id": "q9",
+      "category": "Cleaning & Stripping",
+      "text": "Do they mysteriously develop 'forearm cramps' or 'sudden work emails' right when it is time to clean draws from an overhanging anchor?",
+      "plato_note": "Evading the labor required to restore order after pleasure is spent."
+    },
+    {
+      "id": "q10",
+      "category": "Post-Send Demagoguery",
+      "text": "Do they spend the entire hike back—and the drive home—replaying every move of their own burn without once asking how your climb felt?",
+      "plato_note": "The tyrannical ego knows no mirror except its own reflection."
+    }
+  ],
+  "tiers": [
+    {
+      "min_score": 0,
+      "max_score": 4,
+      "rank": "Philosopher-King of the Belay",
+      "badge": "JUST SOUL (BOOK IV)",
+      "verdict": "Your partner possesses a harmonious soul where Reason governs Appetite. They bring a 70m rope, flake it cleanly, give attentive soft catches, and remember to bring extra water. Never let them move away.",
+      "share_blurb": "My climbing partner scored {score}/20 on the Crag Tyrant Meter: 'Philosopher-King of the Belay.' Reason rules their belay loop. Test your partner:"
+    },
+    {
+      "min_score": 5,
+      "max_score": 10,
+      "rank": "Timocratic Sandbagger",
+      "badge": "HONOR-DRIVEN (BOOK VIII)",
+      "verdict": "Not a full despot, just mildly ruled by ego and grade-chasing. They will happily belay you, provided they get first burn on the route and get to mention twice how much harder it used to be before a hold broke.",
+      "share_blurb": "My climbing partner scored {score}/20 on the Crag Tyrant Meter: 'Timocratic Sandbagger.' Mildly ruled by grade-chasing, still safe on a GriGri. Test yours:"
+    },
+    {
+      "min_score": 11,
+      "max_score": 15,
+      "rank": "Oligarchic Gear Hoarder",
+      "badge": "APPETITE UNCHECKED (BOOK VIII)",
+      "verdict": "They treat the crag like a personal resource extraction zone. Expect late trailhead arrivals, mysteriously missing quickdraws, and sudden amnesia when it is time to clean the anchor.",
+      "share_blurb": "My climbing partner scored {score}/20 on the Crag Tyrant Meter: 'Oligarchic Gear Hoarder.' Zero draws contributed, maximum beta sprayed. Test yours:"
+    },
+    {
+      "min_score": 16,
+      "max_score": 20,
+      "rank": "Full Crag Tyrant",
+      "badge": "TYRANT UNLEASHED (BOOK IX)",
+      "verdict": "Plato warned us about this exact belayer. Driven entirely by lawless appetite, WhatsApp silence, and rope-gun narcissism, they view you not as a partner, but as a sentient counterweight. Buy a self-belay device immediately.",
+      "share_blurb": "ALERT: My climbing partner scored {score}/20 on the Crag Tyrant Meter—'Full Crag Tyrant (Book IX).' I am merely their sentient counterweight. Test your partner:"
+    }
+  ],
+  "footer": {
+    "cta_text": "Explore the philosophy behind the tyrannical soul in Plato's Republic.",
+    "substack_url": "https://portraitsoftyranny.substack.com",
+    "youtube_url": "https://youtube.com/@PortraitOfTyranny"
+  }
+}
