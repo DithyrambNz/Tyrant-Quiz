@@ -8,8 +8,8 @@
  */
 const CONFIG = {
   brandName: "The Tyrant’s Mirror",
-  youtubeUrl: "https://youtube.com/@TheTyrantsMirror",
-  substackUrl: "https://thetyrantsmirror.substack.com",
+  youtubeUrl: "https://www.youtube.com/@PortraitOfATyrant",
+  substackUrl: "https://dithyramb1.substack.com/",
   shareUrl: "thetyrantsmirror.com",
   manifestPath: "./cartridges/manifest.json",
   storageKey: "tyrants_mirror_history_v1",
