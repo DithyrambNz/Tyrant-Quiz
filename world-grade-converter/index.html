@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E293B">
+  <title>World Climbing Grade Converter — IRCRA Consensus Reference</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar no-print">
+      <div class="topbar-brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#1E293B"/>
+            <path d="M5 24 L13.5 9 L19 18 L22.5 13 L27.5 24 Z" fill="#F5F3EE"/>
+            <path d="M13.5 9 L10.8 14.2 L13.5 12.8 L16.2 14.2 Z" fill="#5CC8FF"/>
+            <path d="M22.5 13 L20.4 16.8 L22.5 15.8 L24.6 16.8 Z" fill="#F59E0B"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">World Climbing Grade Converter</h1>
+          <p class="brand-sub">IRCRA / UIAA Consensus · US · Europe · UK · AU/NZ</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="offline-status" class="status-pill" title="Works offline after first load">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="offline-label">Offline Ready</span>
+        </span>
+        <button id="btn-theme" class="btn-icon" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark theme">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+        <button id="btn-jump-pocket" class="btn-primary-sm" type="button">
+          Pocket Card
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary View Navigation -->
+    <nav class="view-tabs no-print" role="tablist" aria-label="Main views">
+      <button class="view-tab is-active" type="button" role="tab" aria-selected="true" data-view="converter">
+        Interactive Converter
+      </button>
+      <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="matrix">
+        Full Comparison Matrix
+      </button>
+      <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="pocket">
+        Pocket Reference Card
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <div id="load-error" class="alert-banner alert-danger" hidden>
+        Could not load <code>grades.json</code>. Serve this directory over HTTP/HTTPS (e.g. local server or GitHub Pages) for offline fetch &amp; Service Worker caching.
+      </div>
+
+      <!-- ===================== VIEW 1: INTERACTIVE CONVERTER ===================== -->
+      <section id="view-converter" class="view-panel is-active" aria-labelledby="tab-converter">
+        <!-- Discipline Mode Switcher -->
+        <div class="mode-bar">
+          <div class="segmented" role="group" aria-label="Discipline mode">
+            <button type="button" class="seg-btn is-active" data-mode="roped">Roped Routes</button>
+            <button type="button" class="seg-btn" data-mode="boulder">Bouldering</button>
+            <button type="button" class="seg-btn" data-mode="bridge">Route ↔ Boulder</button>
+          </div>
+          <div id="bridge-direction-wrap" class="bridge-dir" hidden>
+            <button type="button" id="btn-bridge-dir" class="btn-secondary-sm">
+              Source: <strong id="bridge-dir-label">Route → Boulder Crux</strong> ⇄
+            </button>
+          </div>
+        </div>
+
+        <!-- Approximation Warning Banner for Route <-> Boulder Mode -->
+        <div id="bridge-notice" class="callout callout-info" hidden>
+          <strong>Crux / Sustained Estimate Only:</strong> Route ↔ Boulder conversions approximate the single hardest crux sequence on a route (not sustained pump or trad protection). A Font <code>7A</code> boulder problem roughly matches the crux of a <code>5.12a/b</code> (<code>7a+/7b</code>) sport route.
+        </div>
+
+        <!-- Source Control Card -->
+        <section class="panel source-panel" aria-label="Source grade selector">
+          <div class="source-header">
+            <div>
+              <span class="eyebrow">Source System</span>
+              <div id="source-systems" class="system-pills" role="radiogroup" aria-label="Choose source grading system"></div>
+            </div>
+            <div id="active-tier-pill" class="tier-badge" data-tier="intermediate">
+              <span class="tier-dot" aria-hidden="true"></span>
+              <span id="active-tier-name">Intermediate</span>
+            </div>
+          </div>
+
+          <div class="grade-hero-row">
+            <div class="grade-readout-block">
+              <div id="source-flag-lg" class="flag-wrap-lg" aria-hidden="true"></div>
+              <div>
+                <div class="source-meta-line">
+                  <span id="source-system-name" class="source-sys-title">YDS (US)</span>
+                  <span id="source-system-region" class="source-sys-region">United States / Canada</span>
+                </div>
+                <div id="hero-grade-value" class="hero-grade">5.11a</div>
+              </div>
+            </div>
+
+            <div class="stepper-controls">
+              <button id="btn-step-down" class="btn-step" type="button" aria-label="Easier grade">−</button>
+              <select id="grade-select" class="grade-select" aria-label="Jump directly to grade"></select>
+              <button id="btn-step-up" class="btn-step" type="button" aria-label="Harder grade">+</button>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <input id="grade-slider" class="grade-slider" type="range" min="0" max="28" value="9" aria-label="Grade difficulty slider">
+            <div class="slider-ticks">
+              <span id="slider-min-label">5.5</span>
+              <span id="tier-range-summary" class="tier-summary-inline">5.11a–5.11d · 6c–7a · V3–V5</span>
+              <span id="slider-max-label">5.15d</span>
+            </div>
+          </div>
+
+          <p id="grade-context-note" class="context-note"></p>
+        </section>
+
+        <!-- Synchronized Color-Coded Target Cards -->
+        <section aria-label="Converted grades across systems">
+          <div class="section-head">
+            <h2 class="section-title">Synchronized Equivalents</h2>
+            <span id="sync-caption" class="section-caption">All systems aligned by IRCRA consensus</span>
+          </div>
+          <div id="converted-grid" class="converted-grid"></div>
+        </section>
+
+        <!-- Technical Reference Callouts -->
+        <section class="reference-stack" aria-label="Grading system notes">
+          <!-- Font vs French Sport Callout -->
+          <div class="callout callout-notation">
+            <div class="callout-icon" id="font-callout-flag" aria-hidden="true"></div>
+            <div>
+              <strong>Font vs. French Sport Case Rule:</strong>
+              Fontainebleau bouldering uses <strong>UPPERCASE</strong> letters (e.g. <code>7A</code> = ~V6 / <code>5.12a–5.12b</code> crux), while French sport routes use <strong>lowercase</strong> letters (e.g. <code>7a</code> = <code>5.11d</code>). Never swap case when reading a European guidebook.
+            </div>
+          </div>
+
+          <!-- Collapsible UK Trad Info Drawer -->
+          <details id="uk-trad-drawer" class="drawer">
+            <summary class="drawer-summary">
+              <span class="drawer-title-group">
+                <span id="uk-drawer-flag" class="flag-inline" aria-hidden="true"></span>
+                <span><strong>UK Trad Info:</strong> How Adjectival + Technical Grades Work</span>
+              </span>
+              <span class="drawer-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="drawer-body">
+              <p>
+                British Trad uses a <strong>two-part grade</strong>: an <strong>Adjectival grade</strong> (<code>Mod</code>, <code>Diff</code>, <code>VDiff</code>, <code>HVD</code>, <code>S</code>, <code>HS</code>, <code>VS</code>, <code>HVS</code>, <code>E1</code>–<code>E11</code>) expressing <em>overall seriousness, commitment, sustained effort, and fall consequence</em>, paired with a <strong>Technical grade</strong> (<code>4a</code>–<code>7b</code>) indicating the single hardest move.
+              </p>
+              <div class="uk-contrast-grid">
+                <div class="uk-example">
+                  <span class="uk-badge">E2 5b · Well-Protected</span>
+                  <p>A safe, well-protected crack at roughly <code>5.10d / 5.11a</code> difficulty with good cams earns E2 because the climbing is sustained and technical, not dangerous.</p>
+                </div>
+                <div class="uk-example">
+                  <span class="uk-badge">E2 5a · Runout / Bold</span>
+                  <p>A <code>5.10b</code> wall climb with sparser gear and potential ledge-fall consequences can also receive E2 (<code>E2 5a</code>) — easier moves, higher mental seriousness.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Color Tier Legend -->
+        <section class="panel legend-panel" aria-label="Difficulty color bands">
+          <h3 class="legend-title">Color-Coded Difficulty Bands</h3>
+          <div id="tier-legend" class="tier-legend-grid"></div>
+        </section>
+      </section>
+
+      <!-- ===================== VIEW 2: COMPARISON MATRIX ===================== -->
+      <section id="view-matrix" class="view-panel" hidden aria-labelledby="tab-matrix">
+        <div class="panel matrix-toolbar">
+          <div class="toolbar-row">
+            <div class="search-field">
+              <label for="matrix-search" class="sr-only">Search grades across any system</label>
+              <input id="matrix-search" type="search" placeholder="Filter or jump to grade (e.g. 6b+, E2, V4, 5.12a, 7A)..." autocomplete="off">
+              <button id="btn-clear-search" class="btn-ghost-sm" type="button" hidden>Clear</button>
+            </div>
+            <div class="matrix-view-toggle segmented" role="group" aria-label="Matrix dataset">
+              <button type="button" class="seg-btn is-active" data-matrix-kind="routes">All 7 Systems (Roped Base)</button>
+              <button type="button" class="seg-btn" data-matrix-kind="boulders">Full Boulder Scale (4–9A)</button>
+            </div>
+          </div>
+
+          <!-- Pin My Working Grade Range -->
+          <div class="pin-bar">
+            <div class="pin-bar-title">
+              <strong>Pin My Working Grade Range</strong>
+              <span class="pin-sub">Saved locally for fast crag lookup &amp; Pocket Card export</span>
+            </div>
+            <div class="pin-controls">
+              <label class="pin-select-label">
+                From
+                <select id="pin-start-select"></select>
+              </label>
+              <label class="pin-select-label">
+                To
+                <select id="pin-end-select"></select>
+              </label>
+              <button id="btn-save-pin" class="btn-primary-sm" type="button">Pin Range</button>
+              <button id="btn-clear-pin" class="btn-secondary-sm" type="button">Clear</button>
+              <button id="btn-pin-to-pocket" class="btn-secondary-sm" type="button">Make Pocket Card →</button>
+            </div>
+            <div id="pin-status-line" class="pin-status"></div>
+          </div>
+        </div>
+
+        <div id="matrix-match-banner" class="callout callout-info" hidden></div>
+
+        <div class="panel table-panel">
+          <div class="table-scroll" role="region" aria-label="Grade comparison table" tabindex="0">
+            <table id="matrix-table" class="grade-matrix">
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 3: POCKET REFERENCE CARD ===================== -->
+      <section id="view-pocket" class="view-panel" hidden aria-labelledby="tab-pocket">
+        <div class="pocket-layout">
+          <!-- Customizer Panel (hidden when printing) -->
+          <aside class="panel pocket-controls no-print" aria-label="Pocket card options">
+            <h2 class="section-title">Pocket Reference Builder</h2>
+            <p class="pocket-help">Generate a wallet-sized print sheet or a 1080×1920 offline phone wallpaper PNG of your pinned climbing range.</p>
+
+            <div class="field-group">
+              <label for="pocket-title-input" class="field-label">Card Header / Trip Name</label>
+              <input id="pocket-title-input" type="text" maxlength="42" value="Crag Grade Pocket Card">
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Card Discipline</span>
+              <div class="segmented" role="group" aria-label="Pocket card discipline">
+                <button type="button" class="seg-btn is-active" data-pocket-mode="routes">Roped (+ Approx Boulder)</button>
+                <button type="button" class="seg-btn" data-pocket-mode="boulders">Bouldering Only</button>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="pocket-start-select" class="field-label">Start Grade</label>
+                <select id="pocket-start-select"></select>
+              </div>
+              <div class="field-group">
+                <label for="pocket-end-select" class="field-label">End Grade</label>
+                <select id="pocket-end-select"></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Columns to Include</span>
+              <div id="pocket-systems-list" class="checkbox-grid"></div>
+            </div>
+
+            <div class="pocket-actions">
+              <button id="btn-print-pocket" class="btn-primary" type="button">
+                Print Pocket Card
+              </button>
+              <button id="btn-download-pocket" class="btn-secondary" type="button">
+                Download PNG (Phone Wallpaper)
+              </button>
+            </div>
+            <p id="download-status" class="status-feedback" aria-live="polite"></p>
+          </aside>
+
+          <!-- Printable Card Preview -->
+          <div class="pocket-preview-stage">
+            <article id="pocket-card" class="pocket-card" aria-label="Printable pocket grade reference card">
+              <header class="pocket-card-header">
+                <div class="pocket-card-title-row">
+                  <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+                    <rect x="1" y="1" width="26" height="26" rx="6" fill="#1E293B"/>
+                    <path d="M4 21 L12 7.5 L16.5 15 L19.5 11 L24 21 Z" fill="#F5F3EE"/>
+                  </svg>
+                  <div>
+                    <h2 id="preview-card-title" class="pocket-card-title">Crag Grade Pocket Card</h2>
+                    <p id="preview-card-sub" class="pocket-card-sub">IRCRA Consensus · Offline Crag Reference</p>
+                  </div>
+                </div>
+                <span id="preview-range-badge" class="pocket-range-pill">5.9 – 5.11d</span>
+              </header>
+
+              <div class="pocket-table-wrap">
+                <table class="pocket-table">
+                  <thead id="pocket-thead"></thead>
+                  <tbody id="pocket-tbody"></tbody>
+                </table>
+              </div>
+
+              <footer class="pocket-card-footer">
+                <span>UPPERCASE Font (7A) = Boulder · lowercase French (7a) = Sport</span>
+                <span>UK Trad = Adjectival (Risk) + Technical (Hardest Move)</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Offscreen 1080x1920 High-Contrast PNG Wallpaper Canvas -->
+  <canvas id="pocket-canvas" width="1080" height="1920" hidden></canvas>
+
+  <script src="./app.js"></script>
+</body>
+</html>

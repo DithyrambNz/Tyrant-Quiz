@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "standard": "IRCRA / UIAA Consensus Alignment",
+  "tiers": [
+    {
+      "id": "novice",
+      "label": "Novice / Easy",
+      "summary": "5.5–5.8 · 4a–5a · VB–V0",
+      "light": "#3F7D5C",
+      "lightBg": "#EBF4EE",
+      "dark": "#6CC47E",
+      "darkBg": "#16291E"
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate",
+      "summary": "5.9–5.10d · 5b–6b+ · V0–V2",
+      "light": "#1F6FA8",
+      "lightBg": "#E9F2FA",
+      "dark": "#5CC8FF",
+      "darkBg": "#122433"
+    },
+    {
+      "id": "intermediate",
+      "label": "Intermediate",
+      "summary": "5.11a–5.11d · 6c–7a · V3–V5",
+      "light": "#A6690C",
+      "lightBg": "#FBF3E2",
+      "dark": "#F59E0B",
+      "darkBg": "#2D210B"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "summary": "5.12a–5.12d · 7a+–7c · V6–V8",
+      "light": "#BD4B1A",
+      "lightBg": "#FCECE5",
+      "dark": "#F97316",
+      "darkBg": "#30190D"
+    },
+    {
+      "id": "expert",
+      "label": "Expert",
+      "summary": "5.13a–5.13d · 7c+–8b · V9–V11",
+      "light": "#B5222D",
+      "lightBg": "#FBEAEA",
+      "dark": "#F04444",
+      "darkBg": "#311216"
+    },
+    {
+      "id": "elite",
+      "label": "Elite / World Class",
+      "summary": "5.14a–5.15d · 8b+–9c · V12–V17",
+      "light": "#6633B5",
+      "lightBg": "#F1ECFA",
+      "dark": "#A78BFA",
+      "darkBg": "#211735"
+    }
+  ],
+  "systems": {
+    "yds": {
+      "id": "yds",
+      "name": "YDS (US)",
+      "short": "YDS",
+      "region": "United States / Canada",
+      "category": "route"
+    },
+    "french": {
+      "id": "french",
+      "name": "French Sport",
+      "short": "French",
+      "region": "France / International Sport",
+      "category": "route"
+    },
+    "uiaa": {
+      "id": "uiaa",
+      "name": "UIAA",
+      "short": "UIAA",
+      "region": "Germany / Austria / Switzerland",
+      "category": "route"
+    },
+    "ukTrad": {
+      "id": "ukTrad",
+      "name": "British Trad (UK)",
+      "short": "UK Trad",
+      "region": "United Kingdom (Adjectival + Tech)",
+      "category": "route"
+    },
+    "ewbank": {
+      "id": "ewbank",
+      "name": "Ewbank",
+      "short": "Ewbank",
+      "region": "Australia / New Zealand",
+      "category": "route"
+    },
+    "font": {
+      "id": "font",
+      "name": "Fontainebleau (Font)",
+      "short": "Font",
+      "region": "Europe / International Boulder",
+      "category": "boulder"
+    },
+    "vScale": {
+      "id": "vScale",
+      "name": "V-Scale (Hueco)",
+      "short": "V-Scale",
+      "region": "North America / International",
+      "category": "boulder"
+    }
+  },
+  "routes": [
+    { "id": 0, "yds": "5.5", "french": "4a", "uiaa": "IV", "ukTrad": "Mod", "ukAdj": "Mod", "ukTech": "—", "ewbank": "12", "tier": "novice", "approxFont": "4", "approxV": "VB", "note": "Scrambling-angle terrain with plentiful jugs and straightforward gear." },
+    { "id": 1, "yds": "5.6", "french": "4b", "uiaa": "IV+", "ukTrad": "Diff", "ukAdj": "Diff", "ukTech": "—", "ewbank": "13", "tier": "novice", "approxFont": "4", "approxV": "VB", "note": "Positive holds throughout; classic beginner trad and multipitch terrain." },
+    { "id": 2, "yds": "5.7", "french": "4c", "uiaa": "V", "ukTrad": "VDiff", "ukAdj": "VDiff", "ukTech": "—", "ewbank": "14", "tier": "novice", "approxFont": "4+", "approxV": "VB", "note": "Requires deliberate footwork; gear placements remain abundant." },
+    { "id": 3, "yds": "5.8", "french": "5a", "uiaa": "V+", "ukTrad": "HVD", "ukAdj": "HVD", "ukTech": "3c/4a", "ewbank": "15", "tier": "novice", "approxFont": "4+", "approxV": "V0", "note": "Sustained steeper sections or slightly thinner placements than VDiff." },
+    { "id": 4, "yds": "5.9", "french": "5b", "uiaa": "VI-", "ukTrad": "S 4a", "ukAdj": "S", "ukTech": "4a", "ewbank": "17", "tier": "moderate", "approxFont": "5", "approxV": "V0", "note": "First true technical benchmark; Severe (S) in the UK introduces real crux moves." },
+    { "id": 5, "yds": "5.10a", "french": "5c", "uiaa": "VI", "ukTrad": "HS 4b", "ukAdj": "HS", "ukTech": "4b", "ewbank": "18", "tier": "moderate", "approxFont": "5+", "approxV": "V1", "note": "Hard Severe (HS) demands solid technique and confident gear placement." },
+    { "id": 6, "yds": "5.10b", "french": "6a", "uiaa": "VI+", "ukTrad": "VS 4c", "ukAdj": "VS", "ukTech": "4c", "ewbank": "19", "tier": "moderate", "approxFont": "5+", "approxV": "V1", "note": "Very Severe (VS) can hide bold 4b/4c moves above marginal gear." },
+    { "id": 7, "yds": "5.10c", "french": "6a+", "uiaa": "VII-", "ukTrad": "HVS 5a", "ukAdj": "HVS", "ukTech": "5a", "ewbank": "20", "tier": "moderate", "approxFont": "6A", "approxV": "V2", "note": "Hard Very Severe (HVS 5a) marks sustained mid-5.10 climbing with tactical pro." },
+    { "id": 8, "yds": "5.10d", "french": "6b", "uiaa": "VII", "ukTrad": "E1 5b", "ukAdj": "E1", "ukTech": "5b", "ewbank": "21", "tier": "moderate", "approxFont": "6A+", "approxV": "V2", "note": "Entry E-grade territory: well-protected 5.10d or bold 5.10b both reach E1/E2." },
+    { "id": 9, "yds": "5.11a", "french": "6b+", "uiaa": "VII+", "ukTrad": "E2 5b", "ukAdj": "E2", "ukTech": "5b", "ewbank": "22", "tier": "intermediate", "approxFont": "6B", "approxV": "V3", "note": "Sustained endurance or a punchy crux; French 6b+ is a global benchmark step." },
+    { "id": 10, "yds": "5.11b", "french": "6c", "uiaa": "VIII-", "ukTrad": "E2 5c", "ukAdj": "E2", "ukTech": "5c", "ewbank": "23", "tier": "intermediate", "approxFont": "6B+", "approxV": "V3", "note": "Requires sequence reading, lock-off strength, and rests on smaller holds." },
+    { "id": 11, "yds": "5.11c", "french": "6c+", "uiaa": "VIII", "ukTrad": "E3 5c", "ukAdj": "E3", "ukTech": "5c", "ewbank": "24", "tier": "intermediate", "approxFont": "6C", "approxV": "V4", "note": "Noticeable intensity jump; E3 5c/6a often combines technical moves with tricky gear." },
+    { "id": 12, "yds": "5.11d", "french": "7a", "uiaa": "VIII+", "ukTrad": "E3 6a", "ukAdj": "E3", "ukTech": "6a", "ewbank": "25", "tier": "intermediate", "approxFont": "6C+", "approxV": "V5", "note": "French 7a milestone: demands V4–V5 crux power or relentless pump management." },
+    { "id": 13, "yds": "5.12a", "french": "7a+", "uiaa": "VIII+/IX-", "ukTrad": "E4 6a", "ukAdj": "E4", "ukTech": "6a", "ewbank": "26", "tier": "advanced", "approxFont": "7A", "approxV": "V6", "note": "Gateway to 5.12: steeper walls, smaller edges, and deliberate clipping stances." },
+    { "id": 14, "yds": "5.12b", "french": "7b", "uiaa": "IX-", "ukTrad": "E4 6b", "ukAdj": "E4", "ukTech": "6b", "ewbank": "27", "tier": "advanced", "approxFont": "7A+", "approxV": "V6", "note": "Sustained overhanging terrain or technical face cruxes with minimal shakes." },
+    { "id": 15, "yds": "5.12c", "french": "7b+", "uiaa": "IX", "ukTrad": "E5 6b", "ukAdj": "E5", "ukTech": "6b", "ewbank": "28", "tier": "advanced", "approxFont": "7B", "approxV": "V7", "note": "At E5 6b, serious trad commitment matches sustained 5.12 sport intensity." },
+    { "id": 16, "yds": "5.12d", "french": "7c", "uiaa": "IX+", "ukTrad": "E5 6c", "ukAdj": "E5", "ukTech": "6c", "ewbank": "29", "tier": "advanced", "approxFont": "7B+", "approxV": "V8", "note": "High-end 5.12 requiring precision body tension and V7–V8 crux execution." },
+    { "id": 17, "yds": "5.13a", "french": "7c+", "uiaa": "IX+/X-", "ukTrad": "E6 6b", "ukAdj": "E6", "ukTech": "6b", "ewbank": "30", "tier": "expert", "approxFont": "7C", "approxV": "V8", "note": "The classic 5.13 threshold; sustained resistance climbing or bold E6 leads." },
+    { "id": 18, "yds": "5.13b", "french": "8a", "uiaa": "X-", "ukTrad": "E6 6c", "ukAdj": "E6", "ukTech": "6c", "ewbank": "31", "tier": "expert", "approxFont": "7C+", "approxV": "V9", "note": "French 8a landmark: endurance-heavy pitches linking V8–V9 boulder sections." },
+    { "id": 19, "yds": "5.13c", "french": "8a+", "uiaa": "X", "ukTrad": "E7 6c", "ukAdj": "E7", "ukTech": "6c", "ewbank": "32", "tier": "expert", "approxFont": "7C+", "approxV": "V10", "note": "High finger strength and efficiency under deep forearm pump." },
+    { "id": 20, "yds": "5.13d", "french": "8b", "uiaa": "X+", "ukTrad": "E7 7a", "ukAdj": "E7", "ukTech": "7a", "ewbank": "33", "tier": "expert", "approxFont": "8A", "approxV": "V11", "note": "Top end of 5.13; E7 7a trad climbs carry severe fall consequences." },
+    { "id": 21, "yds": "5.14a", "french": "8b+", "uiaa": "X+/XI-", "ukTrad": "E8 7a", "ukAdj": "E8", "ukTech": "7a", "ewbank": "34", "tier": "elite", "approxFont": "8A+", "approxV": "V11", "note": "First tier of 5.14: elite power-endurance and micro-beta refinement." },
+    { "id": 22, "yds": "5.14b", "french": "8c", "uiaa": "XI-", "ukTrad": "E8 7b", "ukAdj": "E8", "ukTech": "7b", "ewbank": "35", "tier": "elite", "approxFont": "8B", "approxV": "V12", "note": "Links V11–V12 cruxes into sustained roof or steep limestone endurance." },
+    { "id": 23, "yds": "5.14c", "french": "8c+", "uiaa": "XI", "ukTrad": "E9 7a", "ukAdj": "E9", "ukTech": "7a", "ewbank": "36", "tier": "elite", "approxFont": "8B", "approxV": "V13", "note": "Benchmark modern testpieces demanding season-long projecting." },
+    { "id": 24, "yds": "5.14d", "french": "9a", "uiaa": "XI+", "ukTrad": "E9 7b", "ukAdj": "E9", "ukTech": "7b", "ewbank": "37", "tier": "elite", "approxFont": "8B+", "approxV": "V13", "note": "Iconic 9a standard: relentless multi-crux sequences on minimal holds." },
+    { "id": 25, "yds": "5.15a", "french": "9a+", "uiaa": "XI+/XII-", "ukTrad": "E10 7b", "ukAdj": "E10", "ukTech": "7b", "ewbank": "38", "tier": "elite", "approxFont": "8C", "approxV": "V14", "note": "Modern 5.15 entry; merges V14 single-move difficulty with sustained endurance." },
+    { "id": 26, "yds": "5.15b", "french": "9b", "uiaa": "XII-", "ukTrad": "E11 7a", "ukAdj": "E11", "ukTech": "7a", "ewbank": "38", "tier": "elite", "approxFont": "8C", "approxV": "V15", "note": "World-class testpieces; Ewbank tops out around 38–39 in current consensus." },
+    { "id": 27, "yds": "5.15c", "french": "9b+", "uiaa": "XII", "ukTrad": "E11 7b", "ukAdj": "E11", "ukTech": "7b", "ewbank": "39", "tier": "elite", "approxFont": "8C+", "approxV": "V15", "note": "Pinnacle sport and extreme E11 trad commitment; among hardest lines on Earth." },
+    { "id": 28, "yds": "5.15d", "french": "9c", "uiaa": "XII+", "ukTrad": "E11 7b+", "ukAdj": "E11", "ukTech": "7b+", "ewbank": "39", "tier": "elite", "approxFont": "9A", "approxV": "V16", "note": "Absolute frontier of roped difficulty (e.g., Silence, DNA, B.I.G.)." }
+  ],
+  "boulders": [
+    { "id": 0, "font": "4", "vScale": "VB", "tier": "novice", "approxYds": "5.5–5.7", "approxFrench": "4a–4c", "note": "Beginner problems on positive holds and straightforward topouts." },
+    { "id": 1, "font": "4+", "vScale": "V0-", "tier": "novice", "approxYds": "5.8–5.9", "approxFrench": "5a–5b", "note": "Sub-V0 step introducing steeper angles or smaller footholds." },
+    { "id": 2, "font": "5", "vScale": "V0", "tier": "moderate", "approxYds": "5.9–5.10a", "approxFrench": "5b–5c", "note": "Entry V-grade; equivalent to single-move cruxes on solid 5.10 routes." },
+    { "id": 3, "font": "5+", "vScale": "V1", "tier": "moderate", "approxYds": "5.10b–5.10c", "approxFrench": "6a–6a+", "note": "Distinct technical sequences requiring heel hooks or purposeful body position." },
+    { "id": 4, "font": "6A", "vScale": "V2", "tier": "moderate", "approxYds": "5.10c–5.10d", "approxFrench": "6a+–6b", "note": "Uppercase 6A indicates Fontainebleau boulder; noticeably harder than sport 6a." },
+    { "id": 5, "font": "6A+", "vScale": "V2/V3", "tier": "moderate", "approxYds": "5.10d–5.11a", "approxFrench": "6b", "note": "Font 6A+ sits squarely between V2 and V3 depending on rock style." },
+    { "id": 6, "font": "6B", "vScale": "V3", "tier": "intermediate", "approxYds": "5.11a–5.11b", "approxFrench": "6b+–6c", "note": "First dedicated finger-strength and dynamic compression benchmark." },
+    { "id": 7, "font": "6B+", "vScale": "V4-", "tier": "intermediate", "approxYds": "5.11b–5.11c", "approxFrench": "6c", "note": "Bridges classic V3/V4 boundaries on sandstone slopers and granite edges." },
+    { "id": 8, "font": "6C", "vScale": "V4", "tier": "intermediate", "approxYds": "5.11c–5.11d", "approxFrench": "6c+", "note": "V4 / 6C: comparable crux intensity to a 5.11c/d sport route." },
+    { "id": 9, "font": "6C+", "vScale": "V5", "tier": "intermediate", "approxYds": "5.11d–5.12a", "approxFrench": "7a", "note": "Strong core tension and powerful deadpoints become standard requirements." },
+    { "id": 10, "font": "7A", "vScale": "V6", "tier": "advanced", "approxYds": "5.12a–5.12b", "approxFrench": "7a+–7b", "note": "Milestone grade: Font 7A (Boulder) is roughly a 5.12a/b crux, NOT 7a sport." },
+    { "id": 11, "font": "7A+", "vScale": "V7", "tier": "advanced", "approxYds": "5.12c", "approxFrench": "7b+", "note": "Demands crisp crimp strength, nuanced balance, and committed movement." },
+    { "id": 12, "font": "7B", "vScale": "V8-", "tier": "advanced", "approxYds": "5.12d", "approxFrench": "7c", "note": "Technical Bleau 7B sits right on the V7/V8 cusp." },
+    { "id": 13, "font": "7B+", "vScale": "V8", "tier": "advanced", "approxYds": "5.13a", "approxFrench": "7c+", "note": "Solid V8 power; typical crux difficulty for mid-to-low 5.13 sport routes." },
+    { "id": 14, "font": "7C", "vScale": "V9", "tier": "expert", "approxYds": "5.13b", "approxFrench": "8a", "note": "Serious project territory requiring multi-session sequence optimization." },
+    { "id": 15, "font": "7C+", "vScale": "V10", "tier": "expert", "approxYds": "5.13c", "approxFrench": "8a+", "note": "Double-digit Hueco milestone; high finger load and subtle micro-beta." },
+    { "id": 16, "font": "8A", "vScale": "V11", "tier": "expert", "approxYds": "5.13d–5.14a", "approxFrench": "8b", "note": "Font 8A corresponds to V11 and frequently forms the crux of 5.13d/14a routes." },
+    { "id": 17, "font": "8A+", "vScale": "V12", "tier": "elite", "approxYds": "5.14b", "approxFrench": "8b+–8c", "note": "Elite bouldering threshold on extreme edges, slopers, or steep roofs." },
+    { "id": 18, "font": "8B", "vScale": "V13", "tier": "elite", "approxYds": "5.14c–5.14d", "approxFrench": "8c+–9a", "note": "World-class single-sequence power matching 5.14d crux demands." },
+    { "id": 19, "font": "8B+", "vScale": "V14", "tier": "elite", "approxYds": "5.15a", "approxFrench": "9a+", "note": "Benchmark extreme testpieces demanding multi-season conditioning." },
+    { "id": 20, "font": "8C", "vScale": "V15", "tier": "elite", "approxYds": "5.15b", "approxFrench": "9b", "note": "Ultra-elite bouldering standard across Hueco, Fontainebleau, and Magic Wood." },
+    { "id": 21, "font": "8C+", "vScale": "V16", "tier": "elite", "approxYds": "5.15c", "approxFrench": "9b+", "note": "Near-limit human bouldering difficulty on minimal friction." },
+    { "id": 22, "font": "9A", "vScale": "V17", "tier": "elite", "approxYds": "5.15d", "approxFrench": "9c", "note": "Frontier bouldering grade (e.g., Burden of Dreams, Return of the Sleepwalker)." }
+  ]
+}

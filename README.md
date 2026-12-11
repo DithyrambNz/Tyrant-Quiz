@@ -24,3 +24,6 @@ Test yourself and your friends on tyranny — powered by the modular retro-cartr
 
 7. **The Vero Scale: Animated Reel (`/vero-reel/`)**  
    Self-contained 9:16 vertical stick-figure HTML5 Canvas cartoon + synthesized Web Audio API SFX demonstrating Vero 0–3 in a 5-scene 25-second Instagram Reel / WhatsApp demo.
+
+8. **World Climbing Grade Converter (`/world-grade-converter/`)**  
+   Serious, mobile-first, offline-ready climbing grade reference (`grades.json` + `sw.js` Service Worker) converting across **7 international systems** (`YDS`, `French Sport`, `UIAA`, `British Trad` Adjectival + Technical, `Ewbank`, `Fontainebleau` UPPERCASE, and `V-Scale`) with custom inline SVG flags, 6 color-coded difficulty tiers, Route ↔ Boulder crux bridge, searchable sticky-header Comparison Matrix with `localStorage` range pinning, `@media print` Pocket Reference Card, and 1080×1920 offline phone wallpaper PNG export.
