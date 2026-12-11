@@ -1,9 +1,0 @@
-{
-  "name": "World Climbing Grade Converter",
-  "short_name": "Grade Converter",
-  "description": "Offline-ready climbing grade converter across YDS, French Sport, UIAA, British Trad, Ewbank, Fontainebleau, and Hueco V-Scale.",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#F5F3EE",
-  "theme_color": "#1E293B"
-}

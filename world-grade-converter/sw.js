@@ -1,11 +1,14 @@
-const CACHE_NAME = 'wgc-cache-v2';
+const CACHE_NAME = 'wgc-cache-v3';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './grades.json',
-  './manifest.webmanifest'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

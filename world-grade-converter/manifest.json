@@ -1,0 +1,25 @@
+{
+  "name": "World Climbing Grade Converter",
+  "short_name": "Grade Converter",
+  "description": "Convert YDS, French Sport, Font, UIAA, British Trad, Ewbank, and V-Scale climbing grades.",
+  "start_url": "/Tyrant-Quiz/world-grade-converter/",
+  "scope": "/Tyrant-Quiz/world-grade-converter/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#182026",
+  "theme_color": "#182026",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

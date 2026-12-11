@@ -110,7 +110,7 @@ code {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 14px 16px 40px;
+  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
 }
 
 .main-content {
