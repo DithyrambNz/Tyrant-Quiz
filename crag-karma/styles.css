@@ -1,0 +1,1088 @@
+/* ==========================================================================
+   Crag Karma & Rope-Tax Calculator — Retro Cartridge & Thermal Receipt CSS
+   ========================================================================== */
+
+:root {
+  --bg-basalt: #0E0D11;
+  --bg-panel: #18161E;
+  --bg-inset: #100F15;
+  --bg-elevated: #23202B;
+
+  --sandstone: #E8923A;
+  --amber: #F59E0B;
+  --amber-bright: #FBBF24;
+  --cyan: #5CC8FF;
+  --sage: #6CC47E;
+  --crimson: #F04444;
+
+  --paper: #F7F2E6;
+  --ink: #141218;
+  --ink-muted: #4A443D;
+
+  --cream: #F6EFE2;
+  --cream-muted: #CFC6B8;
+  --cream-dim: #A69D90;
+
+  --border-cart: #383345;
+  --border-amber: rgba(245, 158, 11, 0.45);
+  --border-subtle: rgba(246, 239, 226, 0.14);
+
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-cart: 0 14px 34px rgba(0, 0, 0, 0.62);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-basalt);
+  color: var(--cream);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-basalt);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+  caret-color: var(--amber);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(245, 158, 11, 0.35);
+  color: var(--cream);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-basalt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #332E3E;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: 2px;
+}
+
+button,
+input,
+a {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cartridge-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(232, 146, 58, 0.13) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(108, 196, 126, 0.06) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    var(--bg-basalt);
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(14, 13, 17, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--border-cart);
+}
+
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem 0.25rem 0.15rem;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  text-align: left;
+}
+
+.brand-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sage);
+  border: 1px solid #A7F3D0;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.brand-code {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber);
+  margin-top: 2px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.utility-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  min-height: 40px;
+  padding: 0.35rem 0.55rem;
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.utility-btn:hover {
+  border-color: var(--amber);
+  color: var(--cream);
+  background: var(--bg-elevated);
+}
+
+.utility-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.utility-label {
+  display: none;
+}
+
+/* ---------- Shell & Roster Cartridge ---------- */
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 0.9rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cartridge-shell {
+  background: linear-gradient(180deg, #1E1B26 0%, var(--bg-panel) 100%);
+  border: 2px solid var(--border-amber);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1rem 1.2rem;
+  box-shadow: var(--shadow-cart);
+}
+
+.cartridge-grip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.grip-ridges {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #2C2837 0px,
+    #2C2837 6px,
+    #14121A 6px,
+    #14121A 10px
+  );
+  border: 1px solid #3C364A;
+}
+
+.cartridge-slot-tag {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber-bright);
+  white-space: nowrap;
+}
+
+.hero-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5.4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.hero-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--cream-muted);
+  max-width: 64ch;
+}
+
+.crag-bar,
+.add-climber-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.82rem;
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.8rem;
+}
+
+.field-label {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.add-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.58rem 0.78rem;
+  background: var(--bg-panel);
+  color: var(--cream);
+  border: 2px solid var(--border-cart);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.text-input::placeholder {
+  color: var(--cream-dim);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--amber-bright);
+}
+
+.text-input.is-invalid {
+  border-color: var(--crimson);
+}
+
+.crew-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.preset-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cream-dim);
+}
+
+.chip-btn {
+  min-height: 36px;
+  padding: 0.24rem 0.62rem;
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  border: 1.5px solid var(--border-cart);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chip-btn:hover {
+  border-color: var(--amber);
+  color: var(--cream);
+  background: var(--bg-elevated);
+}
+
+.crew-utility-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-chip-action {
+  min-height: 36px;
+  padding: 0.3rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1.5px solid var(--amber);
+  color: var(--amber-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.btn-link-danger {
+  min-height: 36px;
+  padding: 0.3rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid rgba(240, 68, 68, 0.45);
+  color: #FCA5A5;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.5rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: rgba(240, 68, 68, 0.14);
+  border: 1.5px solid var(--crimson);
+  color: #FCA5A5;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- Roster Climber Cards ---------- */
+
+.roster-empty {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1.5px dashed var(--border-cart);
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+}
+
+.roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.climber-card {
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.climber-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.climber-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.climber-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.climber-score-pill {
+  padding: 0.14rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.climber-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--cream-dim);
+}
+
+.climber-remove-btn:hover {
+  border-color: var(--crimson);
+  color: #FCA5A5;
+}
+
+.karma-toggles-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.karma-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-cart);
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.karma-toggle:hover {
+  border-color: var(--sandstone);
+  color: var(--cream);
+}
+
+.karma-toggle.is-positive.is-on {
+  background: rgba(108, 196, 126, 0.16);
+  border-color: var(--sage);
+  color: #D1FAE5;
+}
+
+.karma-toggle.is-negative.is-on {
+  background: rgba(240, 68, 68, 0.16);
+  border-color: var(--crimson);
+  color: #FEE2E2;
+}
+
+.dog-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 38px;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-cart);
+  background: var(--bg-panel);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cream-muted);
+}
+
+.dog-stepper.has-dogs {
+  border-color: var(--crimson);
+  background: rgba(240, 68, 68, 0.14);
+  color: #FEE2E2;
+}
+
+.dog-step-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border-cart);
+  background: var(--bg-inset);
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.dog-count-val {
+  min-width: 1.4ch;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* ---------- Live Settlement Callouts ---------- */
+
+.settlement-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+.callout-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.72rem 0.82rem;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+}
+
+.callout-kicker {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.callout-val {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+/* ---------- Thermal Receipt Collectible Card ---------- */
+
+.receipt-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.section-bar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.preview-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid var(--amber);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber-bright);
+}
+
+.collectible-card {
+  border-radius: 16px;
+  padding: 10px;
+  background: linear-gradient(135deg, #F59E0B 0%, #7C2D12 45%, #F59E0B 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+}
+
+.thermal-receipt {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.receipt-teeth {
+  height: 10px;
+  width: 100%;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+.receipt-teeth-top {
+  background-image: linear-gradient(135deg, #1A161F 50%, transparent 50%),
+    linear-gradient(225deg, #1A161F 50%, transparent 50%);
+  background-color: var(--paper);
+}
+
+.receipt-teeth-bottom {
+  background-image: linear-gradient(315deg, #1A161F 50%, transparent 50%),
+    linear-gradient(45deg, #1A161F 50%, transparent 50%);
+  background-color: var(--paper);
+}
+
+.receipt-body {
+  padding: 0.85rem 1rem 1rem;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.receipt-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.receipt-club-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.receipt-seal-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.receipt-title {
+  margin: 0.1rem 0 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.receipt-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.receipt-divider {
+  border-top: 2px dashed #8C8274;
+}
+
+.receipt-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.receipt-block-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid #C8BFB0;
+  padding-bottom: 0.2rem;
+}
+
+.receipt-ledger-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.ledger-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.ledger-name {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ledger-items {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+.ledger-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ledger-pts {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ledger-bal {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ledger-bal.is-pos {
+  color: #047857;
+}
+
+.ledger-bal.is-neg {
+  color: #B91C1C;
+}
+
+.receipt-settlement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.settle-line {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.settle-tag {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  margin-right: 0.35rem;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.receipt-stamp-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.35rem 0;
+}
+
+.receipt-stamp {
+  transform: rotate(-4deg);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border: 3px solid #B91C1C;
+  outline: 1.5px dashed #B91C1C;
+  outline-offset: -5px;
+  border-radius: 5px;
+  color: #B91C1C;
+}
+
+.receipt-stamp.is-balanced {
+  border-color: #047857;
+  outline-color: #047857;
+  color: #047857;
+}
+
+.receipt-stamp-word {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.receipt-stamp-code {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.receipt-barcode-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+  color: var(--ink);
+}
+
+.receipt-barcode-svg {
+  width: 220px;
+  height: 30px;
+}
+
+.receipt-footnote {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* ---------- Buttons & Action Bar ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: #141008;
+  border-color: #FCD34D;
+  box-shadow: 0 4px 0 #92400E;
+}
+
+.btn-amber:hover:not(:disabled) {
+  background: var(--amber-bright);
+}
+
+.btn-cyan {
+  background: var(--cyan);
+  color: #081822;
+  border-color: #A5E3FF;
+  box-shadow: 0 4px 0 #155E75;
+}
+
+.btn-outline {
+  background: var(--bg-inset);
+  color: var(--cream);
+  border-color: var(--amber);
+  box-shadow: 0 3px 0 #09080C;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--amber-bright);
+}
+
+.receipt-actions-panel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-cart);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.action-feedback {
+  margin: 0;
+  min-height: 1.2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--amber-bright);
+}
+
+.site-footer {
+  text-align: center;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--cream-dim);
+}
+
+.footer-copy a {
+  color: var(--amber);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 520px) {
+  .utility-label {
+    display: inline;
+  }
+
+  .app-shell {
+    padding: 1.35rem 1.25rem 3.25rem;
+  }
+
+  .cartridge-shell {
+    padding: 1.3rem 1.35rem;
+  }
+
+  .settlement-preview {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #download-png-btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   CLEAN @media print CSS — Prints ONLY the Official St. George Crag Receipt
+   ========================================================================== */
+
+@page {
+  size: portrait;
+  margin: 0.4in;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    min-height: auto !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cartridge-backdrop,
+  .topbar,
+  #roster-card,
+  #settlement-preview,
+  .section-bar-heading,
+  .receipt-actions-panel,
+  .site-footer,
+  .receipt-teeth,
+  #export-canvas {
+    display: none !important;
+  }
+
+  .app-shell {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .collectible-card {
+    max-width: 4.5in;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .thermal-receipt {
+    background: #FFFFFF !important;
+    border: 2px solid #111111 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E0D11">
+  <title>Crag Karma &amp; Rope-Tax Calculator — Official St. George Crag Receipt</title>
+  <meta name="description" content="Calculate net Crag Karma across ropes, quickdraws, 5.11+ leads, belays, late arrivals, crag dogs, and Doc's Sardine-Peace Penalty — then print or download your Official St. George Crag Receipt for WhatsApp.">
+  <meta property="og:title" content="Crag Karma &amp; Rope-Tax Calculator — The St. George Crag Addicts">
+  <meta property="og:description" content="Who carries the rope on the walk-out and who owes post-climb tacos? Settle the day's climbing ledger with an Official St. George Crag Receipt.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="cartridge-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================== PERSISTENT CARTRIDGE TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Scroll to top of Crag Karma Calculator">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">CRAG KARMA</span>
+          <span class="brand-code">CART-04 · KARMA-UT</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <a class="utility-btn" href="../st-george-crag-tyrant/" aria-label="Open St. George Crag Tyrant quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 15L6 6L10 10L14 6L16 15H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Crag Tyrant</span>
+        </a>
+
+        <a class="utility-btn" href="../vero-scale/" aria-label="Open The Vero Scale">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 14A6 6 0 0 1 16 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 14L13.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Vero Scale</span>
+        </a>
+
+        <a class="utility-btn" href="../grade-translator/" aria-label="Open US vs UK Grade Translator">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 7H16M13 4L16 7L13 10M16 13H4M7 10L4 13L7 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Grades</span>
+        </a>
+
+        <a class="utility-btn" href="../?cartridge=plato" aria-label="Open Plato's Tyrant Quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 7H13M7 10.5H13M7 14H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Plato</span>
+        </a>
+
+        <button type="button" id="sound-toggle-btn" class="utility-btn" aria-pressed="true" aria-label="Toggle 8-bit sound effects">
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.5 8.1 15 9 15 10C15 11 14.5 11.9 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.8 5.2C17.2 6.6 17.9 8.2 17.9 10C17.9 11.8 17.2 13.4 15.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.6 7.8L17.4 12.2M17.4 7.8L13.6 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label" class="utility-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-shell">
+    <!-- ==================== CREW ROSTER & GEAR INPUT CARTRIDGE ==================== -->
+    <section id="roster-card" class="cartridge-shell" aria-labelledby="hero-title">
+      <div class="cartridge-grip-top" aria-hidden="true">
+        <div class="grip-ridges"></div>
+        <span class="cartridge-slot-tag">ST. GEORGE CRAG ADDICTS · LEDGER ROM v1.0</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">Crag Karma &amp; Rope-Tax Calculator</h1>
+      <p class="hero-subtitle">
+        Tally ropes, quickdraws, 5.11+ rope-gun leads, belays, late arrivals, crag dogs, and Doc’s Sardine-Peace Penalty — then print the official walk-out &amp; taco settlement receipt.
+      </p>
+
+      <!-- Session Crag Location -->
+      <div class="crag-bar">
+        <label for="crag-name-input" class="field-label">Crag / Wall Today</label>
+        <input type="text" id="crag-name-input" class="text-input" maxlength="38" autocomplete="off" placeholder="e.g. Chuckawalla Wall">
+        <div id="crag-presets" class="preset-chips" aria-label="St. George crag presets"></div>
+      </div>
+
+      <!-- Add Climber Form -->
+      <form id="add-climber-form" class="add-climber-form" novalidate>
+        <label for="climber-name-input" class="field-label">Add Climber to Crew</label>
+        <div class="add-row">
+          <input type="text" id="climber-name-input" class="text-input" maxlength="28" autocomplete="off" placeholder="Enter climber name...">
+          <button type="submit" id="add-climber-btn" class="btn btn-amber">Add Climber</button>
+        </div>
+
+        <div class="crew-quick-row">
+          <div id="quick-names-chips" class="preset-chips" aria-label="Quick add St. George crew names"></div>
+          <div class="crew-utility-btns">
+            <button type="button" id="load-demo-btn" class="btn-chip-action">Load Demo Crew</button>
+            <button type="button" id="clear-crew-btn" class="btn-link-danger">Clear Crew</button>
+          </div>
+        </div>
+        <p id="roster-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <!-- Interactive Roster Cards -->
+      <div id="roster-empty" class="roster-empty" hidden>
+        No climbers added yet. Tap a St. George preset name above or add your crew to start settling the rope tax.
+      </div>
+      <div id="roster-list" class="roster-list" aria-label="Climber karma roster"></div>
+    </section>
+
+    <!-- ==================== LIVE SETTLEMENT SUMMARY ==================== -->
+    <section id="settlement-preview" class="settlement-preview" aria-label="Live settlement callouts">
+      <div class="callout-card">
+        <span class="callout-kicker">WALK-OUT ROPE DUTY</span>
+        <strong id="callout-rope-carry" class="callout-val">—</strong>
+      </div>
+      <div class="callout-card">
+        <span class="callout-kicker">CRAG SAINT (MVP)</span>
+        <strong id="callout-mvp" class="callout-val">—</strong>
+      </div>
+      <div class="callout-card">
+        <span class="callout-kicker">SETTLEMENT TRANSFERS</span>
+        <strong id="callout-transfers" class="callout-val">0 due</strong>
+      </div>
+    </section>
+
+    <!-- ==================== PRINTABLE & SHAREABLE CRAG RECEIPT ==================== -->
+    <section id="receipt-section" class="receipt-section" aria-labelledby="receipt-heading">
+      <div class="section-bar-heading">
+        <h2 id="receipt-heading" class="section-title">Official St. George Crag Receipt</h2>
+        <span id="receipt-status-pill" class="preview-tag">ROPE TAX ASSESSED</span>
+      </div>
+
+      <div id="receipt-frame" class="collectible-card">
+        <article id="crag-receipt" class="thermal-receipt">
+          <div class="receipt-teeth receipt-teeth-top" aria-hidden="true"></div>
+
+          <div class="receipt-body">
+            <!-- Header Crest -->
+            <div class="receipt-header">
+              <div class="receipt-club-row">
+                <svg class="receipt-seal-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="rgba(20,18,24,0.08)"/>
+                  <path d="M7 19L12.5 10L16 15L18.5 11.5L22 19H7Z" fill="currentColor"/>
+                </svg>
+                <span>THE ST. GEORGE CRAG ADDICTS</span>
+              </div>
+              <h3 class="receipt-title">OFFICIAL ST. GEORGE CRAG RECEIPT</h3>
+              <div class="receipt-meta-row">
+                <span id="receipt-crag-label">CRAG: CHUCKAWALLA WALL</span>
+                <span id="receipt-serial">#RCPT-0000</span>
+              </div>
+              <div class="receipt-meta-row">
+                <span id="receipt-date-label">DATE: TODAY</span>
+                <span id="receipt-crew-count">CREW: 4 CLIMBERS</span>
+              </div>
+            </div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <!-- Itemized Karma Ledger -->
+            <div class="receipt-block">
+              <div class="receipt-block-title">
+                <span>ITEMIZED KARMA LEDGER</span>
+                <span>NET / BAL</span>
+              </div>
+              <div id="receipt-ledger-body" class="receipt-ledger-body"></div>
+            </div>
+
+            <div class="receipt-divider" aria-hidden="true"></div>
+
+            <!-- Fair Settlement Orders -->
+            <div class="receipt-block">
+              <div class="receipt-block-title">
+                <span>FINAL SETTLEMENT &amp; DUTIES</span>
+                <span>PAID IN FULL</span>
+              </div>
+              <div id="receipt-settlement-list" class="receipt-settlement-list"></div>
+            </div>
+
+            <!-- Rubber Stamp -->
+            <div class="receipt-stamp-wrap">
+              <div id="receipt-stamp" class="receipt-stamp">
+                <span id="receipt-stamp-word" class="receipt-stamp-word">ROPE TAX ASSESSED</span>
+                <span id="receipt-stamp-code" class="receipt-stamp-code">ST. GEORGE LEDGER</span>
+              </div>
+            </div>
+
+            <!-- Decorative Receipt Barcode -->
+            <div class="receipt-barcode-wrap" aria-hidden="true">
+              <svg class="receipt-barcode-svg" viewBox="0 0 260 34" fill="currentColor">
+                <rect x="4" y="2" width="3" height="28"/>
+                <rect x="10" y="2" width="6" height="28"/>
+                <rect x="20" y="2" width="2" height="28"/>
+                <rect x="25" y="2" width="4" height="28"/>
+                <rect x="33" y="2" width="2" height="28"/>
+                <rect x="39" y="2" width="7" height="28"/>
+                <rect x="50" y="2" width="3" height="28"/>
+                <rect x="56" y="2" width="2" height="28"/>
+                <rect x="62" y="2" width="5" height="28"/>
+                <rect x="71" y="2" width="3" height="28"/>
+                <rect x="78" y="2" width="6" height="28"/>
+                <rect x="88" y="2" width="2" height="28"/>
+                <rect x="94" y="2" width="4" height="28"/>
+                <rect x="102" y="2" width="7" height="28"/>
+                <rect x="113" y="2" width="2" height="28"/>
+                <rect x="119" y="2" width="5" height="28"/>
+                <rect x="128" y="2" width="3" height="28"/>
+                <rect x="135" y="2" width="6" height="28"/>
+                <rect x="145" y="2" width="2" height="28"/>
+                <rect x="151" y="2" width="4" height="28"/>
+                <rect x="159" y="2" width="3" height="28"/>
+                <rect x="166" y="2" width="7" height="28"/>
+                <rect x="177" y="2" width="2" height="28"/>
+                <rect x="183" y="2" width="5" height="28"/>
+                <rect x="192" y="2" width="3" height="28"/>
+                <rect x="199" y="2" width="6" height="28"/>
+                <rect x="209" y="2" width="2" height="28"/>
+                <rect x="215" y="2" width="5" height="28"/>
+                <rect x="224" y="2" width="3" height="28"/>
+                <rect x="231" y="2" width="7" height="28"/>
+                <rect x="242" y="2" width="2" height="28"/>
+                <rect x="248" y="2" width="5" height="28"/>
+              </svg>
+              <span class="receipt-footnote">NO REFUNDS ON WHIPPERS · THANK YOU FOR BELAYING</span>
+            </div>
+          </div>
+
+          <div class="receipt-teeth receipt-teeth-bottom" aria-hidden="true"></div>
+        </article>
+      </div>
+
+      <!-- Print & WhatsApp Export Actions -->
+      <div class="receipt-actions-panel">
+        <div class="actions-grid">
+          <button type="button" id="download-png-btn" class="btn btn-amber btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 3V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3.5 14.5H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download PNG for WhatsApp</span>
+          </button>
+
+          <button type="button" id="print-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M5 6.5V3H13V6.5M5 12.5H3.5A1.5 1.5 0 0 1 2 11V8A1.5 1.5 0 0 1 3.5 6.5H14.5A1.5 1.5 0 0 1 16 8V11A1.5 1.5 0 0 1 14.5 12.5H13M5 10.5H13V15H5V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Print</span>
+          </button>
+
+          <button type="button" id="copy-whatsapp-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3H4.5A1.5 1.5 0 0 0 3 4.5V10.5A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span id="copy-whatsapp-label">Copy WhatsApp Receipt</span>
+          </button>
+
+          <button type="button" id="native-share-btn" class="btn btn-cyan btn-full" hidden>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="13.5" cy="4.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="4.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="13.5" cy="13.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.3 8.1L11.7 5.4M6.3 9.9L11.7 12.6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Share Image Direct</span>
+          </button>
+        </div>
+
+        <p id="action-feedback" class="action-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-copy">
+        Built for <strong>The St. George Crag Addicts</strong> · Companion to
+        <a href="../st-george-crag-tyrant/">St. George Crag Tyrant</a>,
+        <a href="../vero-scale/">The Vero Scale</a>,
+        <a href="../grade-translator/">Grade Translator</a> &amp;
+        <a href="../?cartridge=plato">The Tyrant’s Mirror</a>.
+      </p>
+    </footer>
+  </main>
+
+  <canvas id="export-canvas" width="1080" height="1400" hidden aria-hidden="true"></canvas>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

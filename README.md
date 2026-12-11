@@ -15,3 +15,6 @@ Test yourself and your friends on tyranny — powered by the modular retro-cartr
 
 4. **US vs. UK Crag Grade Translator (`/grade-translator/`)**  
    Bidirectional US YDS (`5.5`–`5.14d`) ↔ UK British Trad (`Mod`–`E9 7a`) ↔ French Sport (`4a`–`9a`) converter with Grade Reality Checks, Lead vs. Top-Rope Ego Adjuster, Welsh "Rhys Mode" + Mockney Detector, and printable/WhatsApp-ready 1080×1350 PNG Grade Cards.
+
+5. **Crag Karma & Rope-Tax Calculator (`/crag-karma/`)**  
+   Mobile-first climbing crew ledger calculating net Crag Karma across ropes, quickdraws, 5.11+ rope-gun pitches, belays, late arrivals, crag dogs, and Doc's Sardine-Peace Penalty, outputting fair walk-out/belay/taco settlements and a printable/WhatsApp-ready Official St. George Crag Receipt PNG.
