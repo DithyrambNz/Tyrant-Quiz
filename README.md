@@ -12,3 +12,6 @@ Test yourself and your friends on tyranny — powered by the modular retro-cartr
 
 3. **The Vero Scale (`/vero-scale/`)**  
    Mobile-first St. George rock-climbing assist & rope-tax logger with an interactive 0–3 Vero Scale Dial, `localStorage` session tracker with live Average Vero Score, clean `@media print` Official Vero Scale Scorecard, and 1080×1350 PNG export for WhatsApp.
+
+4. **US vs. UK Crag Grade Translator (`/grade-translator/`)**  
+   Bidirectional US YDS (`5.5`–`5.14d`) ↔ UK British Trad (`Mod`–`E9 7a`) ↔ French Sport (`4a`–`9a`) converter with Grade Reality Checks, Lead vs. Top-Rope Ego Adjuster, Welsh "Rhys Mode" + Mockney Detector, and printable/WhatsApp-ready 1080×1350 PNG Grade Cards.

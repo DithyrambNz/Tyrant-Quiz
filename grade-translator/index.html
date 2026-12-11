@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E0D11">
+  <title>US vs. UK Crag Grade Translator — Rhys Mode &amp; Shareable Grade Cards</title>
+  <meta name="description" content="Bidirectional US YDS (5.5–5.14d), UK British Trad (Mod–E9 7a), and French Sport (4a–9a) climbing grade converter with Lead vs. Top-Rope Ego Adjuster, Rhys Mode, Mockney Detector, and WhatsApp PNG cards.">
+  <meta property="og:title" content="US vs. UK Crag Grade Translator — The St. George Crag Addicts">
+  <meta property="og:description" content="Convert US YDS, UK Trad E-grades, and French Sport grades with Grade Reality Checks, Welsh Rhys Mode banter, and printable WhatsApp Grade Cards.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-rhys="off">
+  <div class="cartridge-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================== PERSISTENT CARTRIDGE TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Scroll to top of Grade Translator">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">GRADE TRANSLATOR</span>
+          <span class="brand-code">CART-03 · US/UK-UT</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <a class="utility-btn" href="../st-george-crag-tyrant/" aria-label="Open St. George Crag Tyrant quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 15L6 6L10 10L14 6L16 15H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Crag Tyrant</span>
+        </a>
+
+        <a class="utility-btn" href="../vero-scale/" aria-label="Open The Vero Scale">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 14A6 6 0 0 1 16 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 14L13.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Vero Scale</span>
+        </a>
+
+        <a class="utility-btn" href="../?cartridge=plato" aria-label="Open Plato's Tyrant Quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 7H13M7 10.5H13M7 14H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Plato Quiz</span>
+        </a>
+
+        <button type="button" id="sound-toggle-btn" class="utility-btn" aria-pressed="true" aria-label="Toggle 8-bit sound effects">
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.5 8.1 15 9 15 10C15 11 14.5 11.9 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.8 5.2C17.2 6.6 17.9 8.2 17.9 10C17.9 11.8 17.2 13.4 15.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.6 7.8L17.4 12.2M17.4 7.8L13.6 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label" class="utility-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-shell">
+    <!-- ==================== TRANSLATOR CARTRIDGE ==================== -->
+    <section id="translator-card" class="cartridge-shell" aria-labelledby="hero-title">
+      <div class="cartridge-grip-top" aria-hidden="true">
+        <div class="grip-ridges"></div>
+        <span class="cartridge-slot-tag">ST. GEORGE CRAG ADDICTS · GRADE ROM v1.0</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">US vs. UK Crag Grade Translator</h1>
+      <p class="hero-subtitle">
+        Bidirectional converter across US YDS, UK British Trad E-grades, and French Sport — with commitment reality checks, Lead vs. Top-Rope ego scoring, and Welsh Rhys Mode.
+      </p>
+
+      <!-- Bidirectional 3-System Selectors -->
+      <div class="grade-selectors-grid">
+        <div class="grade-select-box">
+          <label for="select-yds" class="field-label">US YDS</label>
+          <select id="select-yds" class="grade-select" aria-label="Select US YDS grade"></select>
+        </div>
+
+        <div class="grade-select-box">
+          <label for="select-uk" class="field-label">UK British Trad</label>
+          <select id="select-uk" class="grade-select" aria-label="Select UK British Trad grade"></select>
+        </div>
+
+        <div class="grade-select-box">
+          <label for="select-french" class="field-label">French Sport</label>
+          <select id="select-french" class="grade-select" aria-label="Select French Sport grade"></select>
+        </div>
+      </div>
+
+      <div class="stepper-row">
+        <button type="button" id="step-down-btn" class="btn btn-outline step-btn" aria-label="Step down one grade">
+          &minus; Easier Grade
+        </button>
+        <div id="benchmark-presets" class="preset-chips" aria-label="Benchmark grade presets"></div>
+        <button type="button" id="step-up-btn" class="btn btn-outline step-btn" aria-label="Step up one grade">
+          Harder Grade +
+        </button>
+      </div>
+
+      <!-- Ego Adjuster (Lead vs Top Rope) & Rhys Mode Toggle -->
+      <div class="toggles-grid">
+        <div class="control-block">
+          <span class="field-label" id="style-toggle-label">Top-Rope vs. Lead Ego Adjuster</span>
+          <div class="style-toggle-group" role="radiogroup" aria-labelledby="style-toggle-label">
+            <button type="button" class="style-btn is-selected" data-style="lead" role="radio" aria-checked="true">
+              <span class="style-btn-title">Lead</span>
+              <span class="style-btn-sub">Sharp end</span>
+            </button>
+            <button type="button" class="style-btn" data-style="tr" role="radio" aria-checked="false">
+              <span class="style-btn-title">Top Rope</span>
+              <span class="style-btn-sub">Cosy catch</span>
+            </button>
+          </div>
+          <p id="ego-live-line" class="ego-live-line"></p>
+        </div>
+
+        <div class="control-block rhys-control-block">
+          <span class="field-label" id="rhys-toggle-label">Rhys Mode (Welsh Banter)</span>
+          <button
+            type="button"
+            id="rhys-mode-btn"
+            class="rhys-switch-btn"
+            role="switch"
+            aria-checked="false"
+            aria-labelledby="rhys-toggle-label"
+          >
+            <span class="rhys-switch-state" id="rhys-switch-state">OFF</span>
+            <span class="rhys-switch-desc">Engineer &amp; rugby poetry + Mockney Detector</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Card Personalization + Live Mockney Detector -->
+      <div class="notes-form-box">
+        <div class="form-row-2col">
+          <div class="form-field">
+            <label for="climber-input" class="field-label">Climber Name (Optional)</label>
+            <input type="text" id="climber-input" class="text-input" maxlength="32" autocomplete="off" placeholder="e.g. Brad, Dave, Alex">
+          </div>
+          <div class="form-field">
+            <label for="route-input" class="field-label">Route Name (Optional)</label>
+            <input type="text" id="route-input" class="text-input" maxlength="42" autocomplete="off" placeholder="e.g. Chuckawalla, Cloggy">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="notes-input" class="field-label">Crag Notes (Optional — Mockney Checked)</label>
+          <textarea id="notes-input" class="text-input textarea-input" rows="2" maxlength="180" placeholder="Add crag banter (careful typing 'innit', 'bruv', or 'cheeky' with Rhys Mode on)..."></textarea>
+        </div>
+
+        <div id="mockney-alert" class="mockney-alert" role="alert" hidden>
+          <div class="mockney-alert-head">
+            <span class="mockney-badge">MOCKNEY DETECTOR TRIGGERED</span>
+            <span id="mockney-terms-list" class="mockney-terms"></span>
+          </div>
+          <p id="mockney-rebuke-text" class="mockney-rebuke"></p>
+        </div>
+      </div>
+
+      <!-- Grade Reality Check Breakdown -->
+      <div id="reality-check-panel" class="reality-panel">
+        <div class="reality-header">
+          <h2 class="reality-title">Grade Reality Check</h2>
+          <span id="reality-commitment-badge" class="commitment-badge">Serious</span>
+        </div>
+
+        <div class="commitment-meter" aria-label="Commitment level">
+          <div id="commitment-pips" class="commitment-pips"></div>
+          <span id="commitment-label" class="commitment-label"></span>
+        </div>
+
+        <div class="reality-grid">
+          <div class="reality-item">
+            <span class="reality-kicker">PROTECTION &amp; FALL RISK</span>
+            <p id="reality-protection" class="reality-copy"></p>
+          </div>
+          <div class="reality-item">
+            <span class="reality-kicker">TECHNICAL CRUX REALITY</span>
+            <p id="reality-crux" class="reality-copy"></p>
+          </div>
+        </div>
+
+        <div id="rhys-live-panel" class="rhys-live-panel" hidden>
+          <span class="rhys-live-kicker">RHYS ENGINEER &amp; RUGBY VERDICT</span>
+          <p id="rhys-live-quote" class="rhys-live-quote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHAREABLE & PRINTABLE GRADE CARD ==================== -->
+    <section id="grade-card-section" class="card-section" aria-labelledby="card-heading">
+      <div class="section-bar-heading">
+        <h2 id="card-heading" class="section-title">Shareable Grade Comparison Card</h2>
+        <span id="card-tier-pill" class="preview-tag">BENCHMARK</span>
+      </div>
+
+      <article id="grade-card" class="collectible-card">
+        <div class="card-inner-frame">
+          <!-- Club Badge & Serial -->
+          <div class="card-header-strip">
+            <div class="club-badge">
+              <svg class="club-seal-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="rgba(245,158,11,0.12)"/>
+                <path d="M7 19L12.5 10L16 15L18.5 11.5L22 19H7Z" fill="currentColor"/>
+              </svg>
+              <span>THE ST. GEORGE CRAG ADDICTS</span>
+            </div>
+            <span id="card-serial" class="card-serial">#GRD-0000</span>
+          </div>
+
+          <div class="card-subject-strip">
+            <span class="card-doc-type">OFFICIAL GRADE TRANSLATION CARD</span>
+            <p id="card-subject-line" class="card-subject-line">ST. GEORGE ↔ NORTH WALES BENCHMARK</p>
+          </div>
+
+          <!-- 3-Column Big Grade Triad -->
+          <div class="card-triad-grid">
+            <div class="triad-box">
+              <span class="triad-system">US YDS</span>
+              <span id="card-val-yds" class="triad-grade">5.11c</span>
+            </div>
+            <div class="triad-box triad-box-accent">
+              <span class="triad-system">UK TRAD</span>
+              <span id="card-val-uk" class="triad-grade">E4 6a</span>
+            </div>
+            <div class="triad-box">
+              <span class="triad-system">FRENCH</span>
+              <span id="card-val-french" class="triad-grade">6c+/7a</span>
+            </div>
+          </div>
+
+          <!-- Bragging Rights & Rubber Stamp -->
+          <div class="card-ego-row">
+            <div class="card-ego-col">
+              <span class="ego-kicker">BRAGGING RIGHTS RATING</span>
+              <div class="ego-score-line">
+                <span id="card-bragging-pct" class="ego-pct">100%</span>
+                <span id="card-style-pill" class="ego-style-pill">LEAD</span>
+              </div>
+              <p id="card-ego-verdict" class="ego-verdict-line"></p>
+            </div>
+
+            <div id="card-stamp" class="card-stamp" aria-label="Grade verdict stamp">
+              <div class="stamp-box">
+                <span id="card-stamp-word" class="stamp-word">SHARP-END VERIFIED</span>
+                <span id="card-stamp-code" class="stamp-code">FULL CREDIT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reality Check Summary -->
+          <div class="card-reality-box">
+            <div class="card-reality-top">
+              <span class="card-reality-kicker">GRADE REALITY CHECK</span>
+              <span id="card-commitment-text" class="card-commitment-text">High-Consequence</span>
+            </div>
+            <p id="card-protection-text" class="card-reality-copy"></p>
+            <p id="card-crux-text" class="card-reality-subcopy"></p>
+          </div>
+
+          <!-- Optional Rhys Verdict Box -->
+          <blockquote id="card-rhys-box" class="card-rhys-box" hidden>
+            <span id="card-rhys-kicker" class="card-rhys-kicker">RHYS MODE VERDICT · CYMRU APPROVED</span>
+            <p id="card-rhys-text" class="card-rhys-text"></p>
+            <p id="card-mockney-note" class="card-mockney-note" hidden></p>
+          </blockquote>
+
+          <!-- Footer -->
+          <div class="card-footer-strip">
+            <span>THE ST. GEORGE CRAG ADDICTS · US ↔ UK ↔ FR</span>
+            <span id="card-footer-url">dithyrambnz.github.io/Tyrant-Quiz/grade-translator</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Action Buttons -->
+      <div class="card-actions-panel">
+        <div class="actions-grid">
+          <button type="button" id="download-png-btn" class="btn btn-amber btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 3V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3.5 14.5H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download PNG for WhatsApp</span>
+          </button>
+
+          <button type="button" id="print-card-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M5 6.5V3H13V6.5M5 12.5H3.5A1.5 1.5 0 0 1 2 11V8A1.5 1.5 0 0 1 3.5 6.5H14.5A1.5 1.5 0 0 1 16 8V11A1.5 1.5 0 0 1 14.5 12.5H13M5 10.5H13V15H5V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Print Card</span>
+          </button>
+
+          <button type="button" id="copy-whatsapp-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3H4.5A1.5 1.5 0 0 0 3 4.5V10.5A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span id="copy-whatsapp-label">Copy WhatsApp Card</span>
+          </button>
+
+          <button type="button" id="native-share-btn" class="btn btn-cyan btn-full" hidden>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="13.5" cy="4.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="4.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="13.5" cy="13.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.3 8.1L11.7 5.4M6.3 9.9L11.7 12.6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Share Image Direct</span>
+          </button>
+        </div>
+
+        <p id="action-feedback" class="action-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-copy">
+        Built for <strong>The St. George Crag Addicts</strong> · Companion to
+        <a href="../st-george-crag-tyrant/">St. George Crag Tyrant</a>,
+        <a href="../vero-scale/">The Vero Scale</a> &amp;
+        <a href="../?cartridge=plato">The Tyrant’s Mirror</a>.
+      </p>
+    </footer>
+  </main>
+
+  <canvas id="export-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
