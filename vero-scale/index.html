@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E0D11">
+  <title>The Vero Scale — St. George Climbing Assist &amp; Rope Logger</title>
+  <meta name="description" content="Log St. George climbing pitches on The Vero Scale (0–3), track your daily Average Vero Score, and mint printable/WhatsApp-ready Official Vero Scale Scorecards.">
+  <meta property="og:title" content="The Vero Scale — Official St. George Climbing Assist Audit">
+  <meta property="og:description" content="From Vero 0 Free Climbing to Vero 3 Full Sit-Down on the brake strand. Log pitches, track session averages, and download your Vero Card for WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="cartridge-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================== PERSISTENT CARTRIDGE TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Scroll to top of The Vero Scale">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">THE VERO SCALE</span>
+          <span class="brand-code">CART-02 · VERO-UT</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <a class="utility-btn" href="../st-george-crag-tyrant/" aria-label="Open St. George Crag Tyrant quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 15L6 6L10 10L14 6L16 15H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Crag Tyrant</span>
+        </a>
+
+        <a class="utility-btn" href="../?cartridge=plato" aria-label="Open Plato's Tyrant Quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 7H13M7 10.5H13M7 14H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Plato Quiz</span>
+        </a>
+
+        <button type="button" id="sound-toggle-btn" class="utility-btn" aria-pressed="true" aria-label="Toggle 8-bit sound effects">
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.5 8.1 15 9 15 10C15 11 14.5 11.9 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.8 5.2C17.2 6.6 17.9 8.2 17.9 10C17.9 11.8 17.2 13.4 15.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.6 7.8L17.4 12.2M17.4 7.8L13.6 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label" class="utility-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-shell">
+    <!-- ==================== LIVE SESSION TELEMETRY BAR ==================== -->
+    <section id="session-summary-bar" class="session-summary-bar" aria-label="Live session summary">
+      <div class="summary-stat">
+        <span class="summary-label">PITCHES LOGGED</span>
+        <span id="summary-count" class="summary-value">0</span>
+      </div>
+      <div class="summary-stat">
+        <span class="summary-label">AVG VERO SCORE</span>
+        <span id="summary-avg" class="summary-value">0.00 / 3.0</span>
+      </div>
+      <div class="summary-stat">
+        <span class="summary-label">ROPE FRESHNESS</span>
+        <span id="summary-rope-pct" class="summary-value">0% FRESH</span>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE DIAL & PITCH LOGGER ==================== -->
+    <section id="pitch-logger-card" class="cartridge-shell" aria-labelledby="hero-title">
+      <div class="cartridge-grip-top" aria-hidden="true">
+        <div class="grip-ridges"></div>
+        <span class="cartridge-slot-tag">ST. GEORGE CRAG ADDICTS · VERO DIAL v1.0</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">The Vero Scale</h1>
+      <p class="hero-subtitle">
+        Official St. George belay-assist &amp; rope-tax logger. Dial in the exact level of brake-strand tension, log the pitch, and mint a collectible Scorecard for the group chat.
+      </p>
+
+      <!-- Interactive Semicircular 0-3 Vero Dial -->
+      <div class="dial-stage">
+        <div class="dial-svg-wrap">
+          <svg id="vero-dial-svg" class="vero-dial-svg" viewBox="0 0 320 182" role="img" aria-label="Interactive Vero Scale dial from 0 to 3">
+            <!-- Base track -->
+            <path d="M 48 152 A 112 112 0 0 1 272 152" fill="none" stroke="#100E15" stroke-width="28" stroke-linecap="butt"/>
+            <!-- 4 Interactive Sector Arcs -->
+            <path class="dial-arc" data-vero="0" d="M 48 152 A 112 112 0 0 1 80.8 72.8" fill="none" stroke="#6CC47E" stroke-width="22"/>
+            <path class="dial-arc" data-vero="1" d="M 83.2 70.5 A 112 112 0 0 1 158 40.0" fill="none" stroke="#5CC8FF" stroke-width="22"/>
+            <path class="dial-arc" data-vero="2" d="M 162 40.0 A 112 112 0 0 1 236.8 70.5" fill="none" stroke="#F59E0B" stroke-width="22"/>
+            <path class="dial-arc" data-vero="3" d="M 239.2 72.8 A 112 112 0 0 1 272 152" fill="none" stroke="#F04444" stroke-width="22"/>
+
+            <!-- Scale Number Callouts -->
+            <text x="27" y="104" class="dial-num" data-vero="0" text-anchor="middle">0</text>
+            <text x="106" y="25" class="dial-num" data-vero="1" text-anchor="middle">1</text>
+            <text x="214" y="25" class="dial-num" data-vero="2" text-anchor="middle">2</text>
+            <text x="293" y="104" class="dial-num" data-vero="3" text-anchor="middle">3</text>
+
+            <!-- Pivoting Needle -->
+            <g id="dial-needle-group" class="dial-needle-group" transform="rotate(-67.5 160 152)">
+              <polygon points="156,152 160,52 164,152" fill="#F6EFE2"/>
+              <circle cx="160" cy="152" r="11" fill="#F59E0B" stroke="#0E0D11" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="dial-readout-panel" id="dial-readout-panel">
+          <div class="dial-readout-top">
+            <span id="dial-code-badge" class="dial-code-badge">VERO-0</span>
+            <span id="dial-survival-pill" class="dial-survival-pill">UNBOTHERED · SIPPING COFFEE</span>
+          </div>
+          <h2 id="dial-level-title" class="dial-level-title">Free Climbing</h2>
+          <p id="dial-level-tagline" class="dial-level-tagline">Pure grace, zero rope tension.</p>
+        </div>
+
+        <!-- 4 Tactile Tap Buttons (0 to 3) -->
+        <div id="vero-selector-grid" class="vero-selector-grid" role="radiogroup" aria-label="Select Vero Scale rating from 0 to 3"></div>
+      </div>
+
+      <!-- Real Pitch Logger Form -->
+      <form id="pitch-form" class="pitch-form" novalidate>
+        <div class="form-row-2col">
+          <div class="form-field">
+            <label for="climber-name-input" class="field-label">Climber Name</label>
+            <input type="text" id="climber-name-input" class="text-input" maxlength="32" autocomplete="off" placeholder="e.g. Vero, Dave, Alex" required>
+          </div>
+          <div class="form-field">
+            <label for="belayer-name-input" class="field-label">Belayer Name</label>
+            <input type="text" id="belayer-name-input" class="text-input" maxlength="32" autocomplete="off" placeholder="e.g. Brad (or Unsung Hero)">
+          </div>
+        </div>
+
+        <div class="form-row-route">
+          <div class="form-field">
+            <label for="route-name-input" class="field-label">Route Name</label>
+            <input type="text" id="route-name-input" class="text-input" maxlength="42" autocomplete="off" placeholder="e.g. Chuckawalla Warmup" required>
+          </div>
+          <div class="form-field form-field-grade">
+            <label for="route-grade-input" class="field-label">Grade</label>
+            <input type="text" id="route-grade-input" class="text-input" maxlength="12" autocomplete="off" placeholder="5.10c">
+          </div>
+        </div>
+
+        <div id="route-presets" class="preset-chips" aria-label="Quick St. George route presets"></div>
+
+        <!-- Rope Toggle -->
+        <div class="form-field">
+          <span class="field-label" id="rope-toggle-label">Did they bring their own rope?</span>
+          <div class="rope-toggle-group" role="radiogroup" aria-labelledby="rope-toggle-label">
+            <button type="button" class="rope-btn is-selected" data-rope="yes" role="radio" aria-checked="true">
+              <span class="rope-btn-title">Yes</span>
+              <span class="rope-btn-sub">Brought own 70m</span>
+            </button>
+            <button type="button" class="rope-btn" data-rope="no" role="radio" aria-checked="false">
+              <span class="rope-btn-title">No</span>
+              <span class="rope-btn-sub">Keeping it fresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Crag Notes -->
+        <div class="form-field">
+          <label for="crag-notes-input" class="field-label">Crag Notes (Optional)</label>
+          <textarea id="crag-notes-input" class="text-input textarea-input" rows="2" maxlength="180" placeholder="e.g. Heels dug a 6-inch trench in the red dirt at the 3rd bolt..."></textarea>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="log-pitch-btn" class="btn btn-amber btn-full">
+          <span>LOG PITCH &amp; MINT SCORECARD</span>
+          <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 9H14M9.5 4.5L14 9L9.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== OFFICIAL VERO SCALE SCORECARD ==================== -->
+    <section id="scorecard-section" class="scorecard-section" aria-labelledby="card-level-title">
+      <div class="section-bar-heading">
+        <h2 class="section-title">Official Vero Scale Scorecard</h2>
+        <span id="card-preview-tag" class="preview-tag">LIVE PREVIEW</span>
+      </div>
+
+      <article id="vero-scorecard" class="collectible-card">
+        <div class="card-inner-frame">
+          <!-- Club Badge & Serial -->
+          <div class="card-header-strip">
+            <div class="club-badge">
+              <svg class="club-seal-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="rgba(245,158,11,0.12)"/>
+                <path d="M7 19L12.5 10L16 15L18.5 11.5L22 19H7Z" fill="currentColor"/>
+              </svg>
+              <span>THE ST. GEORGE CRAG ADDICTS</span>
+            </div>
+            <span id="card-serial" class="card-serial">#VERO-0000</span>
+          </div>
+
+          <!-- Climber, Route, Belayer Identity -->
+          <div class="card-identity-block">
+            <span class="card-doc-type">OFFICIAL VERO SCALE SCORECARD</span>
+            <p id="card-climber-name" class="card-climber-name">St. George Climber</p>
+            <div class="card-route-row">
+              <span id="card-route-label" class="card-route-name">Chuckawalla Warmup</span>
+              <span id="card-grade-pill" class="card-grade-pill">5.10c</span>
+            </div>
+            <p id="card-belayer-line" class="card-belayer-line">Belayer: Unsung Hero</p>
+          </div>
+
+          <!-- Big 0-3 Gauge Graphic + Level Display -->
+          <div class="card-gauge-panel">
+            <svg class="card-gauge-svg" viewBox="0 0 260 148" aria-hidden="true">
+              <path d="M 38 124 A 92 92 0 0 1 222 124" fill="none" stroke="#100E15" stroke-width="22"/>
+              <path d="M 38 124 A 92 92 0 0 1 65 59" fill="none" stroke="#6CC47E" stroke-width="18"/>
+              <path d="M 67 57 A 92 92 0 0 1 128 32" fill="none" stroke="#5CC8FF" stroke-width="18"/>
+              <path d="M 132 32 A 92 92 0 0 1 193 57" fill="none" stroke="#F59E0B" stroke-width="18"/>
+              <path d="M 195 59 A 92 92 0 0 1 222 124" fill="none" stroke="#F04444" stroke-width="18"/>
+              <text x="20" y="84" class="card-dial-num" text-anchor="middle">0</text>
+              <text x="86" y="20" class="card-dial-num" text-anchor="middle">1</text>
+              <text x="174" y="20" class="card-dial-num" text-anchor="middle">2</text>
+              <text x="240" y="84" class="card-dial-num" text-anchor="middle">3</text>
+              <g id="card-needle-group" transform="rotate(-67.5 130 124)">
+                <polygon points="127,124 130,42 133,124" fill="#F6EFE2"/>
+                <circle cx="130" cy="124" r="9" fill="#F59E0B" stroke="#0E0D11" stroke-width="2.5"/>
+              </g>
+            </svg>
+
+            <div class="card-gauge-copy">
+              <span id="card-vero-badge" class="card-vero-badge">VERO 0</span>
+              <h3 id="card-level-title" class="card-level-title">Free Climbing</h3>
+              <p id="card-level-tagline" class="card-level-tagline">Pure grace, zero rope tension.</p>
+            </div>
+          </div>
+
+          <!-- Belayer Survival Status + Rope-Status Stamp -->
+          <div class="card-status-row">
+            <div class="card-survival-box">
+              <span class="survival-kicker">BELAYER SURVIVAL STATUS</span>
+              <span id="card-survival-label" class="survival-status-text">UNBOTHERED · SIPPING COFFEE</span>
+              <div class="survival-track">
+                <div id="card-survival-fill" class="survival-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div id="card-rope-stamp" class="card-rope-stamp" aria-label="Rope status stamp">
+              <div class="stamp-box">
+                <span id="card-stamp-word" class="stamp-word">OWN ROPE CERTIFIED</span>
+                <span id="card-stamp-code" class="stamp-code">ZERO MOOCH DEBT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crag Notes Box -->
+          <blockquote class="card-notes-box">
+            <p id="card-notes-text" class="card-notes-text"></p>
+          </blockquote>
+
+          <!-- Card Footer -->
+          <div class="card-footer-strip">
+            <span id="card-session-foot">THE ST. GEORGE CRAG ADDICTS · STG-UT</span>
+            <span id="card-footer-url">dithyrambnz.github.io/Tyrant-Quiz/vero-scale</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Export & Print Buttons -->
+      <div class="scorecard-actions">
+        <div class="actions-grid">
+          <button type="button" id="download-png-btn" class="btn btn-amber btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 3V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3.5 14.5H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download PNG for WhatsApp</span>
+          </button>
+
+          <button type="button" id="print-card-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M5 6.5V3H13V6.5M5 12.5H3.5A1.5 1.5 0 0 1 2 11V8A1.5 1.5 0 0 1 3.5 6.5H14.5A1.5 1.5 0 0 1 16 8V11A1.5 1.5 0 0 1 14.5 12.5H13M5 10.5H13V15H5V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Print Card</span>
+          </button>
+
+          <button type="button" id="copy-whatsapp-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3H4.5A1.5 1.5 0 0 0 3 4.5V10.5A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span id="copy-whatsapp-label">Copy WhatsApp Receipt</span>
+          </button>
+
+          <button type="button" id="native-share-btn" class="btn btn-cyan btn-full" hidden>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="13.5" cy="4.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="4.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="13.5" cy="13.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.3 8.1L11.7 5.4M6.3 9.9L11.7 12.6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Share Image Direct</span>
+          </button>
+        </div>
+
+        <p id="action-feedback" class="action-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE SESSION HISTORY ==================== -->
+    <section id="session-history-section" class="history-panel" aria-labelledby="session-history-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="session-history-heading" class="panel-title">Today’s Crag Session Log</h2>
+          <p id="session-verdict-line" class="panel-subtitle">Log pitches above to track your crew’s Average Vero Score.</p>
+        </div>
+        <div class="history-controls">
+          <button type="button" id="copy-session-btn" class="btn-chip-action" hidden>Copy Day Summary</button>
+          <button type="button" id="clear-session-btn" class="btn-link-danger" hidden>Clear Session</button>
+        </div>
+      </div>
+
+      <div id="session-avg-banner" class="session-avg-banner" hidden>
+        <div class="avg-banner-left">
+          <span class="avg-banner-label">SESSION AVERAGE VERO SCORE</span>
+          <strong id="avg-banner-score" class="avg-banner-score">0.00 / 3.0</strong>
+        </div>
+        <span id="avg-banner-verdict" class="avg-banner-verdict">Pure St. George Ethics</span>
+      </div>
+
+      <div id="session-empty-state" class="session-empty-state">
+        No pitches logged yet today. Dial in a Vero score above and log your first climb!
+      </div>
+
+      <div id="session-history-list" class="history-list" hidden></div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-copy">
+        Built for <strong>The St. George Crag Addicts</strong> · Companion to
+        <a href="../st-george-crag-tyrant/">St. George Crag Tyrant</a> &amp;
+        <a href="../?cartridge=plato">The Tyrant’s Mirror</a>.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Offscreen 1080x1350 Canvas for crisp WhatsApp PNG export -->
+  <canvas id="export-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

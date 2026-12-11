@@ -9,3 +9,6 @@ Test yourself and your friends on tyranny — powered by the modular retro-cartr
 
 2. **St. George Crag Tyrant (`/st-george-crag-tyrant/`)**  
    **"Is Your Climbing Partner a Crag Tyrant? (or a Dick)"** — standalone mobile-first retro-cartridge web app with a live Tyranny Meter, 4-axis scoring (`Gear Mooch`, `Time Tyrant`, `Crag Chaos`, `Ego / Banter`), 6 collectible archetypes, clean `@media print` Result Cards, and 1080×1350 PNG export for WhatsApp.
+
+3. **The Vero Scale (`/vero-scale/`)**  
+   Mobile-first St. George rock-climbing assist & rope-tax logger with an interactive 0–3 Vero Scale Dial, `localStorage` session tracker with live Average Vero Score, clean `@media print` Official Vero Scale Scorecard, and 1080×1350 PNG export for WhatsApp.
