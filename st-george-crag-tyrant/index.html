@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E0D11">
+  <title>Is Your Climbing Partner a Crag Tyrant? (or a Dick) — St. George Crag Tyrant</title>
+  <meta name="description" content="A 10-question retro-cartridge climbing partner audit by The St. George Crag Addicts. Score Gear Mooch, Time Tyrant, Crag Chaos, and Ego/Banter, then save a PNG card for WhatsApp.">
+  <meta property="og:title" content="Is Your Climbing Partner a Crag Tyrant? (or a Dick)">
+  <meta property="og:description" content="Audit your St. George climbing partner across 10 crag crimes and mint a collectible Result Card for WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="cartridge-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================== PERSISTENT CARTRIDGE TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Return to St. George Crag Tyrant home">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">ST. GEORGE CRAG TYRANT</span>
+          <span class="brand-code">CART-01 · STG-UT</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <a class="utility-btn" href="../?cartridge=plato" aria-label="Open Plato's Tyrant Quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 7H13M7 10.5H13M7 14H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Plato Quiz</span>
+        </a>
+
+        <button type="button" id="history-jump-btn" class="utility-btn" hidden aria-label="View saved partner dossiers">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 5.5H16V15.5H4V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M7 3.5H13M7.5 10H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Dossiers</span>
+          <span id="history-count-badge" class="count-badge">0</span>
+        </button>
+
+        <button type="button" id="sound-toggle-btn" class="utility-btn" aria-pressed="true" aria-label="Toggle 8-bit sound effects">
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.5 8.1 15 9 15 10C15 11 14.5 11.9 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.8 5.2C17.2 6.6 17.9 8.2 17.9 10C17.9 11.8 17.2 13.4 15.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.6 7.8L17.4 12.2M17.4 7.8L13.6 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label" class="utility-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-shell">
+    <!-- ==================== VIEW 1: LANDING CARTRIDGE ==================== -->
+    <section id="view-landing" class="view view-landing" aria-labelledby="hero-title">
+      <div class="cartridge-shell">
+        <div class="cartridge-grip-top" aria-hidden="true">
+          <div class="grip-ridges"></div>
+          <span class="cartridge-slot-tag">ST. GEORGE CRAG ADDICTS · ROM v1.0</span>
+        </div>
+
+        <div class="cartridge-art-banner">
+          <svg class="crag-cart-svg" viewBox="0 0 360 132" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyDesert" x1="0" y1="0" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E1721"/>
+                <stop offset="65%" stop-color="#4A2118"/>
+                <stop offset="100%" stop-color="#9A4322"/>
+              </linearGradient>
+              <linearGradient id="sandstoneGrad" x1="180" y1="22" x2="180" y2="132" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E87A3A"/>
+                <stop offset="100%" stop-color="#7B2D17"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="132" rx="6" fill="url(#skyDesert)"/>
+            <!-- Retro Sun -->
+            <circle cx="288" cy="44" r="24" fill="#F59E0B" fill-opacity="0.9"/>
+            <rect x="256" y="48" width="64" height="3" fill="#4A2118"/>
+            <rect x="256" y="55" width="64" height="4" fill="#4A2118"/>
+            <rect x="256" y="63" width="64" height="5" fill="#4A2118"/>
+            <!-- St. George Sandstone Mesa & Crag -->
+            <path d="M0 108L48 64L84 64L108 32L176 32L196 68L244 82L284 96L360 88V132H0V108Z" fill="url(#sandstoneGrad)"/>
+            <path d="M108 32L142 32L152 132H88L108 32Z" fill="#5A1F11" fill-opacity="0.45"/>
+            <!-- Bolt Line & Rope -->
+            <circle cx="136" cy="48" r="2.6" fill="#F6EFE2"/>
+            <circle cx="132" cy="68" r="2.6" fill="#F6EFE2"/>
+            <circle cx="129" cy="88" r="2.6" fill="#F6EFE2"/>
+            <path d="M136 48Q126 70 129 90Q132 108 118 124" stroke="#5CC8FF" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Coiled Rope Icon Left -->
+            <ellipse cx="48" cy="108" rx="18" ry="8" stroke="#F59E0B" stroke-width="3"/>
+            <ellipse cx="48" cy="104" rx="14" ry="5.5" stroke="#F6EFE2" stroke-width="2"/>
+            <!-- Quickdraw Right -->
+            <rect x="304" y="88" width="12" height="22" rx="5" stroke="#F6EFE2" stroke-width="2.5"/>
+            <rect x="307" y="102" width="6" height="12" fill="#E8923A"/>
+            <!-- Pixel stars -->
+            <rect x="34" y="22" width="3" height="3" fill="#F6EFE2" fill-opacity="0.7"/>
+            <rect x="78" y="16" width="3" height="3" fill="#F59E0B" fill-opacity="0.8"/>
+            <rect x="218" y="20" width="3" height="3" fill="#F6EFE2" fill-opacity="0.7"/>
+          </svg>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">Is Your Climbing Partner a Crag Tyrant? <span class="title-parenthetical">(or a Dick)</span></h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          10-question crag audit for St. George sandstone partners — expose mint-condition rope hoarders, noon sardine philosophers, WhatsApp ghosts, and 11:30 AM sun tyrants.
+        </p>
+
+        <form id="start-form" class="start-form" novalidate>
+          <label for="partner-name-input" class="field-label">Partner / Player Name</label>
+          <input
+            type="text"
+            id="partner-name-input"
+            class="text-input"
+            maxlength="34"
+            autocomplete="off"
+            placeholder="e.g. Rope-Gun Dave, Brad, or Your Name..."
+          >
+
+          <div id="preset-chips" class="preset-chips" aria-label="Quick name presets"></div>
+
+          <button type="submit" id="start-quiz-btn" class="btn btn-amber btn-full">
+            <span>INSERT CARTRIDGE &amp; START AUDIT</span>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 9H14M9.5 4.5L14 9L9.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="cartridge-specs" aria-label="Cartridge details">
+          <span>10 Questions</span>
+          <span>4 Tyranny Axes</span>
+          <span>6 Collectible Archetypes</span>
+          <span>WhatsApp PNG Card</span>
+        </div>
+      </div>
+
+      <!-- Saved Local History on Landing -->
+      <section id="landing-history-section" class="history-panel" hidden aria-labelledby="landing-history-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="landing-history-heading" class="panel-title">Saved Partner Dossiers</h2>
+            <p class="panel-subtitle">Stored locally on your phone so you can pull receipts later.</p>
+          </div>
+          <button type="button" class="btn-link-danger clear-history-btn">Clear All</button>
+        </div>
+        <div id="landing-history-list" class="history-list"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ SCREEN ==================== -->
+    <section id="view-quiz" class="view view-quiz" hidden aria-labelledby="quiz-question-text">
+      <!-- Sticky Live Tyranny Meter HUD -->
+      <div id="tyranny-meter-hud" class="meter-hud" data-zone="safe">
+        <div class="meter-hud-top">
+          <div class="meter-subject-wrap">
+            <span class="meter-subject-tag">AUDITING</span>
+            <p id="quiz-subject-label" class="meter-subject">My Partner</p>
+          </div>
+
+          <div class="meter-readout-box">
+            <span id="meter-status-pill" class="meter-status-pill">SAINTED</span>
+            <span id="meter-pct-text" class="meter-pct-text">0%</span>
+          </div>
+        </div>
+
+        <div class="meter-bar-wrap" role="progressbar" aria-label="Live Tyranny Meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tyranny-progressbar">
+          <div class="meter-bar-track">
+            <div id="meter-bar-fill" class="meter-bar-fill" style="width: 0%;"></div>
+            <div class="meter-bar-segments" aria-hidden="true"></div>
+          </div>
+          <div class="meter-bar-scale" aria-hidden="true">
+            <span>0% SAINT</span>
+            <span>50% SKETCHY</span>
+            <span>100% TYRANT</span>
+          </div>
+        </div>
+
+        <div id="progress-pips" class="progress-pips" aria-label="Question progress"></div>
+      </div>
+
+      <!-- Active Question Card -->
+      <article class="question-card">
+        <div class="question-meta">
+          <span id="question-counter" class="question-counter">Q 01 / 10</span>
+          <span id="question-tag" class="question-tag">The Rope Tax</span>
+        </div>
+
+        <h2 id="quiz-question-text" class="question-text"></h2>
+
+        <div class="crag-note-wrap">
+          <button
+            type="button"
+            id="note-toggle-btn"
+            class="note-toggle-btn"
+            aria-expanded="false"
+            aria-controls="crag-note-panel"
+          >
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9 8V12.5M9 5.5V5.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>Crag Field Note</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div id="crag-note-panel" class="note-panel" hidden>
+            <p id="crag-note-text" class="note-text"></p>
+          </div>
+        </div>
+
+        <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer choices"></div>
+
+        <div class="quiz-nav">
+          <button type="button" id="quiz-prev-btn" class="btn btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M14 9H4M8.5 4.5L4 9L8.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <button type="button" id="quiz-next-btn" class="btn btn-amber" disabled>
+            <span id="quiz-next-label">Next Question</span>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 9H14M9.5 4.5L14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 3: 1.2s SUSPENSE REVEAL ==================== -->
+    <section id="view-reveal" class="view view-reveal" hidden aria-live="polite" aria-label="Calculating crag verdict">
+      <div class="reveal-stage">
+        <div class="reveal-cart-spinner" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none">
+            <rect x="14" y="18" width="92" height="84" rx="8" stroke="#F59E0B" stroke-width="3"/>
+            <rect x="26" y="30" width="68" height="44" rx="4" fill="#1B1822" stroke="#E8923A" stroke-width="2"/>
+            <path class="scan-line" d="M30 42H90" stroke="#5CC8FF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="34" cy="88" r="4" fill="#F04444"/>
+            <rect x="52" y="85" width="38" height="6" rx="2" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <h2 class="reveal-heading">READING CRAG CARTRIDGE</h2>
+        <p id="reveal-status-text" class="reveal-status">Auditing rope debt &amp; midday sardines…</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: COLLECTIBLE RESULT CARD ==================== -->
+    <section id="view-results" class="view view-results" hidden aria-labelledby="card-archetype-name">
+      <article id="collectible-card" class="collectible-card" data-archetype="sainted_belayer">
+        <div class="card-inner-frame">
+          <!-- Top Club & Serial Strip -->
+          <div class="card-header-strip">
+            <div class="club-badge">
+              <svg class="club-seal-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="rgba(245,158,11,0.12)"/>
+                <path d="M7 19L12.5 10L16 15L18.5 11.5L22 19H7Z" fill="currentColor"/>
+              </svg>
+              <span>THE ST. GEORGE CRAG ADDICTS</span>
+            </div>
+            <span id="card-serial" class="card-serial">#STG-0101</span>
+          </div>
+
+          <!-- Subject + Score + Stamp -->
+          <div class="card-identity-row">
+            <div class="card-subject-col">
+              <span class="card-doc-type">CLIMBING PARTNER AUDIT</span>
+              <p id="card-player-name" class="card-player-name">My Partner</p>
+              <div class="card-score-line">
+                <span id="card-tyranny-pct" class="card-tyranny-pct">0%</span>
+                <span class="card-tyranny-label">CRAG TYRANT INDEX</span>
+              </div>
+            </div>
+
+            <div id="card-verdict-stamp" class="card-verdict-stamp" aria-label="Verdict stamp">
+              <div class="stamp-box">
+                <span id="card-stamp-word" class="stamp-word">SAINTED BELAYER</span>
+                <span id="card-stamp-code" class="stamp-code">SAINT-00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Archetype Banner -->
+          <div class="card-archetype-box">
+            <div id="card-archetype-icon" class="card-archetype-icon" aria-hidden="true"></div>
+            <div class="card-archetype-copy">
+              <span id="card-rarity-pill" class="card-rarity-pill">MYTHIC UNICORN</span>
+              <h2 id="card-archetype-name" class="card-archetype-name">The Sainted Belayer</h2>
+            </div>
+          </div>
+
+          <!-- 4-Axis Stat Bars -->
+          <div class="card-axes-section">
+            <div class="card-axes-header">
+              <span>4-AXIS TYRANNY TELEMETRY</span>
+              <span>ST. GEORGE SANDSTONE SPEC</span>
+            </div>
+            <div id="card-axes-list" class="card-axes-list"></div>
+          </div>
+
+          <!-- Verdict Quote & Diagnosis -->
+          <blockquote class="card-quote-box">
+            <p id="card-verdict-quote" class="card-verdict-quote"></p>
+            <p id="card-diagnosis-note" class="card-diagnosis-note"></p>
+          </blockquote>
+
+          <!-- Card Footer Seal -->
+          <div class="card-footer-strip">
+            <span>THE ST. GEORGE CRAG ADDICTS · OFFICIAL RECEIPT</span>
+            <span id="card-footer-url">dithyrambnz.github.io/Tyrant-Quiz/st-george-crag-tyrant</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Action Buttons for WhatsApp / Print / Share -->
+      <section class="result-actions-panel" aria-label="Export and share result card">
+        <div class="actions-grid">
+          <button type="button" id="save-png-btn" class="btn btn-amber btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 3V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3.5 14.5H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Save PNG for WhatsApp</span>
+          </button>
+
+          <button type="button" id="print-card-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M5 6.5V3H13V6.5M5 12.5H3.5A1.5 1.5 0 0 1 2 11V8A1.5 1.5 0 0 1 3.5 6.5H14.5A1.5 1.5 0 0 1 16 8V11A1.5 1.5 0 0 1 14.5 12.5H13M5 10.5H13V15H5V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Print Card</span>
+          </button>
+
+          <button type="button" id="copy-whatsapp-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3H4.5A1.5 1.5 0 0 0 3 4.5V10.5A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span id="copy-whatsapp-label">Copy WhatsApp Text</span>
+          </button>
+
+          <button type="button" id="native-share-btn" class="btn btn-cyan btn-full" hidden>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="13.5" cy="4.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="4.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="13.5" cy="13.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.3 8.1L11.7 5.4M6.3 9.9L11.7 12.6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Share Image Direct</span>
+          </button>
+        </div>
+
+        <p id="action-feedback" class="action-feedback" aria-live="polite"></p>
+
+        <button type="button" id="retake-btn" class="btn btn-ghost btn-full retake-btn">
+          <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3.5 9A5.5 5.5 0 1 0 5.1 5.1L3.5 6.8M3.5 3.6V6.8H6.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Audit Another Climbing Partner</span>
+        </button>
+      </section>
+
+      <!-- Saved History on Results -->
+      <section id="results-history-section" class="history-panel" hidden aria-labelledby="results-history-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="results-history-heading" class="panel-title">Saved Partner Dossiers</h2>
+            <p class="panel-subtitle">Tap any past partner to reload their Result Card.</p>
+          </div>
+          <button type="button" class="btn-link-danger clear-history-btn">Clear All</button>
+        </div>
+        <div id="results-history-list" class="history-list"></div>
+      </section>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-copy">
+        Built for <strong>The St. George Crag Addicts</strong> · Same cartridge universe as
+        <a href="../?cartridge=plato">The Tyrant’s Mirror</a>.
+        100% local in your browser.
+      </p>
+    </footer>
+  </main>
+
+  <!-- Offscreen high-DPI canvas for crisp 1080x1350 WhatsApp PNG export -->
+  <canvas id="export-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+  <script src="./cartridge.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

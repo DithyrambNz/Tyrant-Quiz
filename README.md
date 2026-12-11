@@ -1,2 +1,11 @@
 # Tyrant Quiz
-Test yourself on Tyranny
+
+Test yourself and your friends on tyranny — powered by the modular retro-cartridge quiz architecture.
+
+## Apps in This Repository
+
+1. **The Tyrant’s Mirror (`/?cartridge=plato`)**  
+   Classical Noir diagnostic based on Plato’s *Republic* (Books VIII & IX), plus the original Climbing Partner cartridge (`/?cartridge=climbing`).
+
+2. **St. George Crag Tyrant (`/st-george-crag-tyrant/`)**  
+   **"Is Your Climbing Partner a Crag Tyrant? (or a Dick)"** — standalone mobile-first retro-cartridge web app with a live Tyranny Meter, 4-axis scoring (`Gear Mooch`, `Time Tyrant`, `Crag Chaos`, `Ego / Banter`), 6 collectible archetypes, clean `@media print` Result Cards, and 1080×1350 PNG export for WhatsApp.
