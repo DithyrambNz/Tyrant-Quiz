@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E0D11">
+  <title>Crag Clock &amp; Ghost-o-Meter — The St. George Crag Addicts</title>
+  <meta name="description" content="Live Doc's Fasting &amp; Crag Arrival Clock (7:00 AM, 11:30 AM Sardine Alarm, 12:00 PM Late Crew), WhatsApp Ghost-o-Meter, and printable/WhatsApp-ready Crag Day Status Cards.">
+  <meta property="og:title" content="Crag Clock &amp; Ghost-o-Meter — The St. George Crag Addicts">
+  <meta property="og:description" content="Track Early Crew Rope-Up, Doc's 11:30 AM Sardine Alarm, Late Crew Arrival, and your crew's WhatsApp Communication Reliability %.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="cartridge-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================== PERSISTENT CARTRIDGE TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Scroll to top of Crag Clock">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">CRAG CLOCK</span>
+          <span class="brand-code">CART-05 · CLOCK-UT</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <a class="utility-btn" href="../st-george-crag-tyrant/" aria-label="Open St. George Crag Tyrant quiz">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 15L6 6L10 10L14 6L16 15H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Crag Tyrant</span>
+        </a>
+
+        <a class="utility-btn" href="../vero-scale/" aria-label="Open The Vero Scale">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 14A6 6 0 0 1 16 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 14L13.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="utility-label">Vero</span>
+        </a>
+
+        <a class="utility-btn" href="../grade-translator/" aria-label="Open US vs UK Grade Translator">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 7H16M13 4L16 7L13 10M16 13H4M7 10L4 13L7 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Grades</span>
+        </a>
+
+        <a class="utility-btn" href="../crag-karma/" aria-label="Open Crag Karma Calculator">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 4H15V16L12.5 14.5L10 16L7.5 14.5L5 16V4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span class="utility-label">Karma</span>
+        </a>
+
+        <button type="button" id="sound-toggle-btn" class="utility-btn" aria-pressed="true" aria-label="Toggle 8-bit sound effects">
+          <svg id="sound-icon-on" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 7.2C14.5 8.1 15 9 15 10C15 11 14.5 11.9 13.5 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M15.8 5.2C17.2 6.6 17.9 8.2 17.9 10C17.9 11.8 17.2 13.4 15.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <path d="M3.5 8.2H6.5L10.8 4.6V15.4L6.5 11.8H3.5V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.6 7.8L17.4 12.2M17.4 7.8L13.6 12.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label" class="utility-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-shell">
+    <!-- ==================== 1. DOC'S FASTING & CRAG ARRIVAL CLOCK ==================== -->
+    <section id="clock-card" class="cartridge-shell" aria-labelledby="hero-title">
+      <div class="cartridge-grip-top" aria-hidden="true">
+        <div class="grip-ridges"></div>
+        <span class="cartridge-slot-tag">ST. GEORGE CRAG ADDICTS · CLOCK ROM v1.0</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">Crag Clock &amp; Ghost-o-Meter</h1>
+      <p class="hero-subtitle">
+        Live countdowns for Early Crew Rope-Up, Doc’s 11:30 AM Sardine Fasting Window, and Late Crew Arrival — plus WhatsApp Communication Reliability &amp; crew quirks.
+      </p>
+
+      <!-- Live Digital Clock LCD -->
+      <div class="clock-lcd-panel">
+        <div class="clock-lcd-top">
+          <div class="clock-time-block">
+            <span class="clock-kicker">CURRENT CRAG TIME</span>
+            <strong id="live-clock-time" class="live-clock-time">--:--:--</strong>
+          </div>
+          <span id="clock-phase-pill" class="clock-phase-pill">CRAG TELEMETRY LIVE</span>
+        </div>
+
+        <div class="time-sim-row" aria-label="Time mode selector">
+          <span class="sim-label">Clock:</span>
+          <button type="button" class="sim-btn is-active" data-sim="live">Live Now</button>
+          <button type="button" class="sim-btn" data-sim="405">6:45 AM</button>
+          <button type="button" class="sim-btn" data-sim="685">11:25 AM</button>
+          <button type="button" class="sim-btn" data-sim="735">12:15 PM</button>
+        </div>
+      </div>
+
+      <!-- 3 Crag Milestones Grid -->
+      <div id="milestones-grid" class="milestones-grid" aria-label="Crag arrival and fasting milestones"></div>
+    </section>
+
+    <!-- ==================== 2. WHATSAPP GHOST-O-METER & TRAITS ==================== -->
+    <section id="ghost-card" class="cartridge-shell" aria-labelledby="ghost-heading">
+      <div class="section-head-row">
+        <h2 id="ghost-heading" class="section-heading">WhatsApp Ghost-o-Meter</h2>
+        <span id="reliability-verdict-pill" class="reliability-verdict-pill">SEMI-FUNCTIONAL</span>
+      </div>
+
+      <!-- Today's Crag Location -->
+      <div class="location-bar">
+        <label for="crag-location-input" class="field-label">Today’s Crag / Gym</label>
+        <input type="text" id="crag-location-input" class="text-input" maxlength="40" autocomplete="off" placeholder="e.g. Chuckawalla Wall or Indoor Gym">
+        <div id="location-presets" class="preset-chips" aria-label="Crag location presets"></div>
+      </div>
+
+      <!-- Communication Reliability Meter -->
+      <div class="reliability-panel">
+        <div class="reliability-top">
+          <div>
+            <span class="field-label">COMMUNICATION RELIABILITY</span>
+            <p id="reliability-subtext" class="reliability-subtext">0 ghosts detected today</p>
+          </div>
+          <strong id="reliability-pct" class="reliability-pct">0%</strong>
+        </div>
+        <div class="meter-track" role="progressbar" aria-label="Group communication reliability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reliability-progressbar">
+          <div id="reliability-bar-fill" class="meter-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Add Crew Member -->
+      <form id="add-member-form" class="add-member-form" novalidate>
+        <label for="member-name-input" class="field-label">Add Climber to Today’s Roll Call</label>
+        <div class="add-row">
+          <input type="text" id="member-name-input" class="text-input" maxlength="28" autocomplete="off" placeholder="Enter climber name...">
+          <button type="submit" class="btn btn-amber">Add Climber</button>
+        </div>
+        <div class="crew-quick-row">
+          <div id="quick-names-chips" class="preset-chips" aria-label="Quick add crew names"></div>
+          <div class="crew-utility-btns">
+            <button type="button" id="load-demo-btn" class="btn-chip-action">Load Demo Crew</button>
+            <button type="button" id="clear-crew-btn" class="btn-link-danger">Clear Crew</button>
+          </div>
+        </div>
+        <p id="crew-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <!-- Crew Status & Character Traits Cards -->
+      <div id="crew-empty" class="crew-empty" hidden>
+        No climbers in roll call yet. Tap a St. George preset name or add a climber above.
+      </div>
+      <div id="crew-list" class="crew-list" aria-label="Crew WhatsApp status and traits"></div>
+    </section>
+
+    <!-- ==================== 3. PRINTABLE & SHAREABLE CRAG DAY CARD ==================== -->
+    <section id="day-card-section" class="day-card-section" aria-labelledby="day-card-heading">
+      <div class="section-bar-heading">
+        <h2 id="day-card-heading" class="section-title">Crag Day Status Card</h2>
+        <span id="card-badge-tag" class="preview-tag">WHATSAPP READY</span>
+      </div>
+
+      <article id="crag-day-card" class="collectible-card">
+        <div class="card-inner-frame">
+          <!-- Top Club & Serial -->
+          <div class="card-header-strip">
+            <div class="club-badge">
+              <svg class="club-seal-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="rgba(245,158,11,0.12)"/>
+                <path d="M7 19L12.5 10L16 15L18.5 11.5L22 19H7Z" fill="currentColor"/>
+              </svg>
+              <span>THE ST. GEORGE CRAG ADDICTS</span>
+            </div>
+            <span id="card-serial" class="card-serial">#CLK-0000</span>
+          </div>
+
+          <div class="card-identity-block">
+            <span class="card-doc-type">OFFICIAL CRAG DAY STATUS CARD</span>
+            <p id="card-location-title" class="card-location-title">CHUCKAWALLA WALL</p>
+            <p id="card-clock-meta" class="card-clock-meta">Clock: --:-- · Today</p>
+          </div>
+
+          <!-- 3 Milestones Summary -->
+          <div id="card-milestones-strip" class="card-milestones-strip"></div>
+
+          <!-- Reliability % & Verdict Stamp -->
+          <div class="card-reliability-row">
+            <div class="card-rel-left">
+              <span class="rel-kicker">COMMUNICATION RELIABILITY</span>
+              <div class="rel-score-line">
+                <strong id="card-rel-pct" class="rel-pct">56%</strong>
+                <span id="card-ghost-count" class="rel-ghost-note">1 Ghost</span>
+              </div>
+              <div class="card-rel-track">
+                <div id="card-rel-fill" class="card-rel-fill" style="width: 56%;"></div>
+              </div>
+            </div>
+
+            <div id="card-stamp" class="card-stamp" aria-label="Communication reliability stamp">
+              <div class="stamp-box">
+                <span id="card-stamp-word" class="stamp-word">SEMI-FUNCTIONAL</span>
+                <span id="card-stamp-code" class="stamp-code">CHAT AUDIT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ghost-o-Meter Leaderboard -->
+          <div class="card-leaderboard-box">
+            <div class="leaderboard-head">
+              <span>GHOST-O-METER LEADERBOARD</span>
+              <span>STATUS &amp; QUIRKS</span>
+            </div>
+            <div id="card-leaderboard" class="card-leaderboard"></div>
+          </div>
+
+          <div class="card-footer-strip">
+            <span>THE ST. GEORGE CRAG ADDICTS · CLOCK &amp; GHOST-O-METER</span>
+            <span id="card-footer-url">dithyrambnz.github.io/Tyrant-Quiz/crag-clock</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Print & WhatsApp Export Actions -->
+      <div class="card-actions-panel">
+        <div class="actions-grid">
+          <button type="button" id="download-png-btn" class="btn btn-amber btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 3V11.5M9 11.5L5.5 8M9 11.5L12.5 8M3.5 14.5H14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download PNG for WhatsApp</span>
+          </button>
+
+          <button type="button" id="print-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M5 6.5V3H13V6.5M5 12.5H3.5A1.5 1.5 0 0 1 2 11V8A1.5 1.5 0 0 1 3.5 6.5H14.5A1.5 1.5 0 0 1 16 8V11A1.5 1.5 0 0 1 14.5 12.5H13M5 10.5H13V15H5V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Print</span>
+          </button>
+
+          <button type="button" id="copy-whatsapp-btn" class="btn btn-outline btn-full">
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3H4.5A1.5 1.5 0 0 0 3 4.5V10.5A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span id="copy-whatsapp-label">Copy WhatsApp Status</span>
+          </button>
+
+          <button type="button" id="native-share-btn" class="btn btn-cyan btn-full" hidden>
+            <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="13.5" cy="4.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="4.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="13.5" cy="13.5" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.3 8.1L11.7 5.4M6.3 9.9L11.7 12.6" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Share Image Direct</span>
+          </button>
+        </div>
+
+        <p id="action-feedback" class="action-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-copy">
+        Built for <strong>The St. George Crag Addicts</strong> · Suite:
+        <a href="../st-george-crag-tyrant/">Crag Tyrant</a> ·
+        <a href="../vero-scale/">Vero Scale</a> ·
+        <a href="../grade-translator/">Grades</a> ·
+        <a href="../crag-karma/">Karma</a> ·
+        <a href="../?cartridge=plato">Plato</a>.
+      </p>
+    </footer>
+  </main>
+
+  <canvas id="export-canvas" width="1080" height="1400" hidden aria-hidden="true"></canvas>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

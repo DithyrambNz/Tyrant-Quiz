@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   Crag Clock & Ghost-o-Meter — Retro Cartridge & Day Status Card CSS
+   ========================================================================== */
+
+:root {
+  --bg-basalt: #0E0D11;
+  --bg-panel: #18161E;
+  --bg-inset: #100F15;
+  --bg-elevated: #23202B;
+
+  --sandstone: #E8923A;
+  --amber: #F59E0B;
+  --amber-bright: #FBBF24;
+  --cyan: #5CC8FF;
+  --sage: #6CC47E;
+  --crimson: #F04444;
+
+  --cream: #F6EFE2;
+  --cream-muted: #CFC6B8;
+  --cream-dim: #A69D90;
+
+  --border-cart: #383345;
+  --border-amber: rgba(245, 158, 11, 0.45);
+  --border-subtle: rgba(246, 239, 226, 0.14);
+
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-cart: 0 14px 34px rgba(0, 0, 0, 0.62);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-basalt);
+  color: var(--cream);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-basalt);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+  caret-color: var(--amber);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(245, 158, 11, 0.35);
+  color: var(--cream);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-basalt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #332E3E;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: 2px;
+}
+
+button,
+input,
+a {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cartridge-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(92, 200, 255, 0.1) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 88% 85%, rgba(232, 146, 58, 0.08) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    var(--bg-basalt);
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(14, 13, 17, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--border-cart);
+}
+
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem 0.25rem 0.15rem;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  text-align: left;
+}
+
+.brand-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cyan);
+  border: 1px solid #BAE6FD;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.brand-code {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber);
+  margin-top: 2px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.utility-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  min-height: 40px;
+  padding: 0.35rem 0.55rem;
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.utility-btn:hover {
+  border-color: var(--amber);
+  color: var(--cream);
+  background: var(--bg-elevated);
+}
+
+.utility-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.utility-label {
+  display: none;
+}
+
+/* ---------- Shell & Cartridge Cards ---------- */
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 0.9rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cartridge-shell {
+  background: linear-gradient(180deg, #1E1B26 0%, var(--bg-panel) 100%);
+  border: 2px solid var(--border-amber);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1rem 1.2rem;
+  box-shadow: var(--shadow-cart);
+}
+
+.cartridge-grip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.grip-ridges {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #2C2837 0px,
+    #2C2837 6px,
+    #14121A 6px,
+    #14121A 10px
+  );
+  border: 1px solid #3C364A;
+}
+
+.cartridge-slot-tag {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber-bright);
+  white-space: nowrap;
+}
+
+.hero-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.hero-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--cream-muted);
+  max-width: 64ch;
+}
+
+/* ---------- Live Digital Clock LCD ---------- */
+
+.clock-lcd-panel {
+  padding: 0.88rem;
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.clock-lcd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.clock-kicker {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.live-clock-time {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 6vw, 2.55rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-top: 0.15rem;
+}
+
+.clock-phase-pill {
+  padding: 0.25rem 0.62rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  background: rgba(92, 200, 255, 0.14);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.time-sim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.72rem;
+  padding-top: 0.62rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.sim-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cream-dim);
+}
+
+.sim-btn {
+  min-height: 36px;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-cart);
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sim-btn:hover {
+  border-color: var(--amber);
+  color: var(--cream);
+}
+
+.sim-btn.is-active {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: var(--amber-bright);
+  color: var(--amber-bright);
+}
+
+/* ---------- Milestones Grid ---------- */
+
+.milestones-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.milestone-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.78rem 0.85rem;
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+}
+
+.milestone-card.is-alarm-hot {
+  border-color: var(--amber);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.milestone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.milestone-time {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.milestone-state-pill {
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+}
+
+.milestone-title {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.18;
+}
+
+.milestone-delta {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.milestone-human {
+  font-size: 0.875rem;
+  color: var(--cream-dim);
+}
+
+/* ---------- WhatsApp Ghost-o-Meter ---------- */
+
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.reliability-verdict-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber-bright);
+}
+
+.location-bar,
+.add-member-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.82rem;
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.8rem;
+}
+
+.field-label {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.add-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.58rem 0.78rem;
+  background: var(--bg-panel);
+  color: var(--cream);
+  border: 2px solid var(--border-cart);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.text-input::placeholder {
+  color: var(--cream-dim);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--amber-bright);
+}
+
+.text-input.is-invalid {
+  border-color: var(--crimson);
+}
+
+.reliability-panel {
+  padding: 0.82rem;
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.8rem;
+}
+
+.reliability-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.reliability-subtext {
+  margin: 0.12rem 0 0;
+  font-size: 0.875rem;
+  color: var(--cream-muted);
+}
+
+.reliability-pct {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--amber-bright);
+}
+
+.meter-track {
+  height: 14px;
+  border-radius: 4px;
+  background: #09080D;
+  border: 1.5px solid #3C354A;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--sage);
+  transition: width 0.35s ease, background-color 0.25s ease;
+}
+
+.crew-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.preset-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cream-dim);
+}
+
+.chip-btn {
+  min-height: 36px;
+  padding: 0.24rem 0.62rem;
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  border: 1.5px solid var(--border-cart);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chip-btn:hover {
+  border-color: var(--amber);
+  color: var(--cream);
+  background: var(--bg-elevated);
+}
+
+.crew-utility-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-chip-action {
+  min-height: 36px;
+  padding: 0.3rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  border: 1.5px solid var(--amber);
+  color: var(--amber-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.btn-link-danger {
+  min-height: 36px;
+  padding: 0.3rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid rgba(240, 68, 68, 0.45);
+  color: #FCA5A5;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.5rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: rgba(240, 68, 68, 0.14);
+  border: 1.5px solid var(--crimson);
+  color: #FCA5A5;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- Crew Member Status & Trait Cards ---------- */
+
+.crew-empty {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1.5px dashed var(--border-cart);
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+}
+
+.crew-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.member-card {
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-cart);
+  border-radius: var(--radius-md);
+  padding: 0.82rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.member-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.member-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.48rem;
+}
+
+.member-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.member-status-badge {
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+}
+
+.member-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--cream-dim);
+}
+
+.member-remove-btn:hover {
+  border-color: var(--crimson);
+  color: #FCA5A5;
+}
+
+.status-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+}
+
+.status-btn {
+  min-height: 40px;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-cart);
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.status-btn:hover {
+  border-color: var(--sandstone);
+  color: var(--cream);
+}
+
+.status-btn.is-selected {
+  color: #FFFFFF;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.traits-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.traits-subhead {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cream-dim);
+}
+
+.traits-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.trait-btn {
+  min-height: 36px;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-cart);
+  background: var(--bg-panel);
+  color: var(--cream-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.trait-btn.is-on {
+  border-color: var(--amber-bright);
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--amber-bright);
+}
+
+/* ---------- Crag Day Collectible Card ---------- */
+
+.day-card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.section-bar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.preview-tag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(92, 200, 255, 0.14);
+  border: 1px solid var(--cyan);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.collectible-card {
+  border-radius: 16px;
+  padding: 8px;
+  background: linear-gradient(135deg, #F59E0B 0%, #7C2D12 45%, #5CC8FF 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+}
+
+.card-inner-frame {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(92, 200, 255, 0.12) 0%, transparent 65%),
+    #131118;
+  border: 2px solid #3C354A;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.88rem;
+}
+
+.card-header-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.35);
+}
+
+.club-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1.5px solid var(--amber);
+  color: var(--amber-bright);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.club-seal-svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.card-serial {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cream-muted);
+}
+
+.card-identity-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.card-doc-type {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.card-location-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 4.8vw, 1.9rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.card-clock-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--cream-muted);
+}
+
+.card-milestones-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.48rem;
+}
+
+.card-ms-box {
+  padding: 0.55rem 0.65rem;
+  background: #100E15;
+  border: 1.5px solid #352F42;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.card-ms-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+}
+
+.card-ms-delta {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.card-reliability-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.82rem;
+  background: #1A1722;
+  border: 1.5px solid #352F42;
+  border-radius: var(--radius-md);
+}
+
+.card-rel-left {
+  flex: 1 1 220px;
+}
+
+.rel-kicker {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cream-dim);
+}
+
+.rel-score-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.rel-pct {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--amber-bright);
+}
+
+.rel-ghost-note {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cream-muted);
+}
+
+.card-rel-track {
+  height: 12px;
+  margin-top: 0.4rem;
+  border-radius: 3px;
+  background: #09080D;
+  border: 1px solid #3C354A;
+  overflow: hidden;
+}
+
+.card-rel-fill {
+  height: 100%;
+  background: var(--amber);
+}
+
+.card-stamp {
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.stamp-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.44rem 0.72rem;
+  border: 3px solid var(--amber);
+  outline: 1.5px dashed var(--amber);
+  outline-offset: -6px;
+  border-radius: 6px;
+  background: rgba(14, 13, 17, 0.9);
+  color: var(--amber);
+}
+
+.stamp-word {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stamp-code {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  margin-top: 0.16rem;
+}
+
+.card-leaderboard-box {
+  padding: 0.78rem 0.85rem;
+  background: #100E15;
+  border: 1.5px solid #352F42;
+  border-radius: var(--radius-md);
+}
+
+.leaderboard-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cream-dim);
+}
+
+.card-leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.lb-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.lb-left {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.lb-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.lb-traits {
+  font-size: 0.875rem;
+  color: var(--cream-muted);
+}
+
+.lb-status-pill {
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.card-footer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.8rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(246, 239, 226, 0.22);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--cream-dim);
+}
+
+/* ---------- Buttons & Action Bar ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: #141008;
+  border-color: #FCD34D;
+  box-shadow: 0 4px 0 #92400E;
+}
+
+.btn-amber:hover:not(:disabled) {
+  background: var(--amber-bright);
+}
+
+.btn-cyan {
+  background: var(--cyan);
+  color: #081822;
+  border-color: #A5E3FF;
+  box-shadow: 0 4px 0 #155E75;
+}
+
+.btn-outline {
+  background: var(--bg-inset);
+  color: var(--cream);
+  border-color: var(--amber);
+  box-shadow: 0 3px 0 #09080C;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--amber-bright);
+}
+
+.card-actions-panel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-cart);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.action-feedback {
+  margin: 0;
+  min-height: 1.2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--amber-bright);
+}
+
+.site-footer {
+  text-align: center;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--cream-dim);
+}
+
+.footer-copy a {
+  color: var(--amber);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 520px) {
+  .utility-label {
+    display: inline;
+  }
+
+  .app-shell {
+    padding: 1.35rem 1.25rem 3.25rem;
+  }
+
+  .cartridge-shell,
+  .card-inner-frame {
+    padding: 1.3rem 1.35rem;
+  }
+
+  .milestones-grid,
+  .card-milestones-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .status-btn-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #download-png-btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   CLEAN @media print CSS — Prints ONLY the Crag Day Status Card
+   ========================================================================== */
+
+@page {
+  size: portrait;
+  margin: 0.4in;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    min-height: auto !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cartridge-backdrop,
+  .topbar,
+  #clock-card,
+  #ghost-card,
+  .section-bar-heading,
+  .card-actions-panel,
+  .site-footer,
+  #export-canvas {
+    display: none !important;
+  }
+
+  .app-shell {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .collectible-card {
+    max-width: 5.8in;
+    margin: 0 auto !important;
+    padding: 6px !important;
+    background: #111111 !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card-inner-frame {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border: 2px solid #111111 !important;
+    border-radius: 8px !important;
+    padding: 0.28in !important;
+  }
+
+  .card-header-strip {
+    border-bottom: 2px solid #111111 !important;
+  }
+
+  .club-badge {
+    background: #F4EFE6 !important;
+    color: #111111 !important;
+    border: 1.5px solid #111111 !important;
+  }
+
+  .card-serial,
+  .card-doc-type,
+  .card-clock-meta,
+  .rel-kicker,
+  .rel-ghost-note,
+  .leaderboard-head,
+  .lb-traits,
+  .card-footer-strip {
+    color: #333333 !important;
+  }
+
+  .card-location-title,
+  .card-ms-delta,
+  .lb-name {
+    color: #111111 !important;
+  }
+
+  .card-ms-box,
+  .card-reliability-row,
+  .card-leaderboard-box {
+    background: #F4EFE6 !important;
+    border: 1.5px solid #111111 !important;
+  }
+
+  .card-rel-track {
+    background: #E5E7EB !important;
+    border-color: #111111 !important;
+  }
+
+  .stamp-box {
+    background: #FFFFFF !important;
+  }
+
+  .card-footer-strip {
+    border-top: 1.5px dashed #444444 !important;
+  }
+}

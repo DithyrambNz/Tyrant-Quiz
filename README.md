@@ -18,3 +18,6 @@ Test yourself and your friends on tyranny — powered by the modular retro-cartr
 
 5. **Crag Karma & Rope-Tax Calculator (`/crag-karma/`)**  
    Mobile-first climbing crew ledger calculating net Crag Karma across ropes, quickdraws, 5.11+ rope-gun pitches, belays, late arrivals, crag dogs, and Doc's Sardine-Peace Penalty, outputting fair walk-out/belay/taco settlements and a printable/WhatsApp-ready Official St. George Crag Receipt PNG.
+
+6. **Crag Clock & Ghost-o-Meter (`/crag-clock/`)**  
+   Live Doc's Fasting & Crag Arrival Clock (`7:00 AM` Early Crew, `11:30 AM` Sardine Alarm, `12:00 PM` Late Crew), WhatsApp Ghost-o-Meter with Communication Reliability % and climbing character traits, and printable/WhatsApp-ready Crag Day Status Cards.
