@@ -21,3 +21,6 @@ Test yourself and your friends on tyranny — powered by the modular retro-cartr
 
 6. **Crag Clock & Ghost-o-Meter (`/crag-clock/`)**  
    Live Doc's Fasting & Crag Arrival Clock (`7:00 AM` Early Crew, `11:30 AM` Sardine Alarm, `12:00 PM` Late Crew), WhatsApp Ghost-o-Meter with Communication Reliability % and climbing character traits, and printable/WhatsApp-ready Crag Day Status Cards.
+
+7. **The Vero Scale: Animated Reel (`/vero-reel/`)**  
+   Self-contained 9:16 vertical stick-figure HTML5 Canvas cartoon + synthesized Web Audio API SFX demonstrating Vero 0–3 in a 5-scene 25-second Instagram Reel / WhatsApp demo.

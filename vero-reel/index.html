@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0D11">
+  <title>The Vero Scale: Animated Reel — 9:16 St. George Climbing Cartoon</title>
+  <meta name="description" content="A self-contained 9:16 vertical stick-figure animated cartoon demonstrating The Vero Scale (Vero 0 to Vero 3) in St. George, Utah with synthesized Web Audio SFX.">
+  <meta property="og:title" content="The Vero Scale: St. George Edition — Animated 9:16 Reel">
+  <meta property="og:description" content="Watch the 25-second stick-figure cartoon breaking down Vero 0 Free Climbing through Vero 3 Sit-Down Belay.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="cartridge-backdrop" aria-hidden="true"></div>
+
+  <!-- ==================== COMPACT PERSISTENT TOPBAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="../vero-scale/" aria-label="Back to The Vero Scale logger">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">VERO REEL</span>
+          <span class="brand-code">9:16 CARTOON · STG-UT</span>
+        </span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Companion apps">
+        <a class="utility-btn" href="../vero-scale/">Vero Scale</a>
+        <a class="utility-btn" href="../st-george-crag-tyrant/">Tyrant Quiz</a>
+        <a class="utility-btn" href="../crag-clock/">Crag Clock</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="reel-stage" class="reel-stage">
+    <!-- ==================== 9:16 VERTICAL CANVAS FRAME ==================== -->
+    <section class="reel-frame-wrap" aria-label="9:16 Vertical Cartoon Player">
+      <div class="reel-viewport">
+        <canvas
+          id="reel-canvas"
+          width="360"
+          height="640"
+          role="img"
+          aria-label="Stick-figure climbing cartoon demonstrating The Vero Scale from Vero 0 to Vero 3"
+        ></canvas>
+
+        <button type="button" id="audio-unlock-pill" class="audio-unlock-pill" aria-label="Tap to enable Web Audio cartoon sound effects">
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 7.2H5.8L9.8 3.8V14.2L5.8 10.8H3V7.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12.4 6.2C13.3 7 13.8 8 13.8 9C13.8 10 13.3 11 12.4 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Tap for SFX</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PLAYBACK & 5-SCENE SCRUBBER DECK ==================== -->
+    <section class="controls-deck" aria-label="Playback controls">
+      <div class="primary-controls-row">
+        <button type="button" id="play-pause-btn" class="btn btn-amber" aria-label="Pause animation">
+          <svg id="icon-pause" class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="4" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/>
+            <rect x="10.5" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/>
+          </svg>
+          <svg id="icon-play" class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true" hidden>
+            <path d="M5 3.5L14.5 9L5 14.5V3.5Z" fill="currentColor"/>
+          </svg>
+          <span id="play-pause-label">Pause</span>
+        </button>
+
+        <button type="button" id="replay-btn" class="btn btn-outline" aria-label="Replay from start">
+          <svg class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3.5 9A5.5 5.5 0 1 0 5.1 5.1L3.5 6.8M3.5 3.6V6.8H6.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Replay</span>
+        </button>
+
+        <button type="button" id="sound-toggle-btn" class="btn btn-outline" aria-pressed="true" aria-label="Toggle Sound FX">
+          <svg id="sfx-icon-on" class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 7.2H5.8L9.8 3.8V14.2L5.8 10.8H3V7.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12.4 6.2C13.3 7 13.8 8 13.8 9C13.8 10 13.3 11 12.4 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14.5 4.4C15.8 5.7 16.4 7.3 16.4 9C16.4 10.7 15.8 12.3 14.5 13.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg id="sfx-icon-off" class="btn-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true" hidden>
+            <path d="M3 7.2H5.8L9.8 3.8V14.2L5.8 10.8H3V7.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12.5 6.8L16 11.2M16 6.8L12.5 11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span id="sound-toggle-label">Sound FX On</span>
+        </button>
+      </div>
+
+      <div class="scrubber-row">
+        <input
+          type="range"
+          id="timeline-scrubber"
+          class="timeline-scrubber"
+          min="0"
+          max="25"
+          step="0.05"
+          value="0"
+          aria-label="Scrub through the 25-second cartoon"
+        >
+        <span id="timecode-display" class="timecode-display">00:00 / 00:25</span>
+      </div>
+
+      <div id="scene-pills" class="scene-pills" role="group" aria-label="Jump to storyboard scene">
+        <button type="button" class="scene-pill is-active" data-scene="0">Title</button>
+        <button type="button" class="scene-pill" data-scene="1">Vero 0</button>
+        <button type="button" class="scene-pill" data-scene="2">Vero 1</button>
+        <button type="button" class="scene-pill" data-scene="3">Vero 2</button>
+        <button type="button" class="scene-pill" data-scene="4">Vero 3</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./reel.js" defer></script>
+</body>
+</html>
